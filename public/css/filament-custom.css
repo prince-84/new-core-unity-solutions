@@ -1,0 +1,937 @@
+/* ====================================================================
+   CoreUnity CMS - Very Light Theme (brand red #C02330 accent, Poppins)
+   ==================================================================== */
+
+/* Global Top Ambient Gradient Accent Bar */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f6d7da 0%, #C02330 100%);
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* ====================================================================
+   1. SIDEBAR - Colorful, Modern & Polished with Smart Scrollbar
+   ==================================================================== */
+
+aside.fi-sidebar {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 3px 0 20px -3px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* SMART SLEEK SCROLLBAR FOR SIDEBAR & PANEL */
+.fi-sidebar,
+.fi-sidebar-nav,
+.fi-main-sidebar,
+aside.fi-sidebar,
+aside.fi-sidebar * {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent !important;
+    scrollbar-gutter: auto !important;
+}
+
+.fi-sidebar-nav {
+    scrollbar-gutter: auto !important;
+    padding-inline-end: 0.5rem !important;
+}
+
+/* WebKit (Chrome, Edge, Brave, Safari) Custom Thin Scrollbar */
+.fi-sidebar-nav::-webkit-scrollbar,
+.fi-sidebar::-webkit-scrollbar,
+.fi-main-sidebar::-webkit-scrollbar,
+aside.fi-sidebar::-webkit-scrollbar,
+aside.fi-sidebar *::-webkit-scrollbar {
+    width: 5px !important;
+    height: 5px !important;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-track,
+.fi-sidebar::-webkit-scrollbar-track,
+.fi-main-sidebar::-webkit-scrollbar-track,
+aside.fi-sidebar::-webkit-scrollbar-track,
+aside.fi-sidebar *::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-thumb,
+.fi-sidebar::-webkit-scrollbar-thumb,
+.fi-main-sidebar::-webkit-scrollbar-thumb,
+aside.fi-sidebar::-webkit-scrollbar-thumb,
+aside.fi-sidebar *::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35) !important;
+    border-radius: 9999px !important;
+    transition: background 0.2s ease !important;
+}
+
+.fi-sidebar-nav:hover::-webkit-scrollbar-thumb,
+aside.fi-sidebar:hover::-webkit-scrollbar-thumb,
+.fi-main-sidebar:hover::-webkit-scrollbar-thumb,
+.fi-sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #e8b4b9 !important;
+}
+
+/* Remove chunky default Windows buttons/arrows from scrollbars */
+.fi-sidebar-nav::-webkit-scrollbar-button,
+.fi-sidebar::-webkit-scrollbar-button,
+.fi-main-sidebar::-webkit-scrollbar-button,
+aside.fi-sidebar::-webkit-scrollbar-button,
+aside.fi-sidebar *::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Global Page & Modal Smart Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(192, 35, 48, 0.45);
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* Sidebar Header / Brand */
+.fi-sidebar-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 0.875rem 1rem !important;
+}
+
+.fi-sidebar-header a:hover {
+    opacity: 0.95;
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+}
+
+/* Navigation Group Titles */
+.fi-sidebar-group-label {
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #C02330 !important;
+    padding-left: 0.5rem !important;
+}
+
+/* Sidebar Navigation Items */
+.fi-sidebar-item-btn {
+    border-radius: 0.75rem !important;
+    margin: 2px 8px !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+}
+
+/* Sidebar Item Hover */
+.fi-sidebar-item-btn:hover {
+    background: #fdf2f3 !important;
+    color: #C02330 !important;
+    transform: translateX(4px);
+}
+
+.fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
+    color: #C02330 !important;
+    transform: scale(1.12);
+}
+
+/* Active Sidebar Item - very light red tint, brand red text */
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
+    background: #fdf2f3 !important;
+    color: #C02330 !important;
+    box-shadow: inset 3px 0 0 #C02330 !important;
+    font-weight: 500 !important;
+}
+
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-sidebar-item-icon,
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn span {
+    color: #C02330 !important;
+}
+
+/* Icons Style & Vibrant Accents */
+.fi-sidebar-item-icon {
+    transition: all 0.22s ease !important;
+    color: #64748b;
+}
+
+/* ====================================================================
+   2. TOPBAR - Core Unity Smart & Professional White Brand Navbar
+   ==================================================================== */
+
+.fi-topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04) !important;
+    min-height: 4.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-inline: 1.25rem !important;
+    position: relative;
+    z-index: 20;
+}
+
+/* Topbar Start Container - Always Flex Across All Screen Sizes */
+.fi-topbar-start {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.875rem !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    margin-inline-end: 0.75rem !important;
+}
+
+.fi-topbar-start>a,
+.fi-topbar-start .fi-logo {
+    display: flex !important;
+    align-items: center !important;
+    max-width: 100% !important;
+    text-decoration: none !important;
+}
+
+/* Sidebar Toggle Buttons on White Navbar */
+.fi-topbar-open-sidebar-btn,
+.fi-topbar-close-sidebar-btn,
+.fi-topbar-open-collapse-sidebar-btn,
+.fi-topbar-close-collapse-sidebar-btn {
+    color: #475569 !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.5rem !important;
+    padding: 0.35rem !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.fi-topbar-open-sidebar-btn:hover,
+.fi-topbar-close-sidebar-btn:hover,
+.fi-topbar-open-collapse-sidebar-btn:hover,
+.fi-topbar-close-collapse-sidebar-btn:hover {
+    color: #0f172a !important;
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    transform: scale(1.03);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Remove Global Search Completely */
+.fi-global-search,
+.fi-topbar-end .fi-global-search-field-ctn,
+[class*="fi-global-search"],
+div:has(> .fi-global-search) {
+    display: none !important;
+}
+
+/* Topbar End & User Profile */
+.fi-topbar-end {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-inline-start: auto !important;
+    shrink: 0 !important;
+}
+
+.fi-topbar-end button,
+.fi-topbar-end .fi-dropdown-trigger {
+    color: #334155 !important;
+}
+
+.fi-topbar-end .fi-avatar,
+.fi-topbar-end [class*="avatar"] {
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px #e2e8f0 !important;
+    border-radius: 9999px !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-topbar-end .fi-avatar:hover,
+.fi-topbar-end [class*="avatar"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(192, 35, 48, 0.18), 0 0 0 1px #C02330 !important;
+}
+
+/* Mobile & Tablet Responsive Optimizations */
+@media (max-width: 640px) {
+    .fi-topbar {
+        padding-inline: 0.65rem !important;
+        min-height: 3.5rem !important;
+    }
+
+    .fi-topbar-start {
+        gap: 0.5rem !important;
+        margin-inline-end: 0.25rem !important;
+    }
+
+    .fi-topbar-start img {
+        height: 1.75rem !important;
+    }
+
+    .fi-topbar-start .truncate {
+        max-width: 170px !important;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .fi-topbar-start .truncate {
+        max-width: 280px !important;
+    }
+}
+
+/* ====================================================================
+   3. CARDS, SECTIONS & WIDGETS
+   ==================================================================== */
+
+.fi-section,
+.fi-wi {
+    border-radius: 1rem !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 6px 18px -3px rgba(15, 23, 42, 0.04) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.fi-wi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -6px rgba(192, 35, 48, 0.07), 0 6px 12px -4px rgba(15, 23, 42, 0.03) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.fi-section-header {
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding-bottom: 0.75rem !important;
+}
+
+.fi-section-header-title {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+/* Stats Overview Widget Values */
+.fi-wi-stats-overview-stat-value {
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+}
+
+/* ====================================================================
+   4. BUTTONS & ACTIONS
+   ==================================================================== */
+
+/* Primary Button */
+.fi-btn.fi-color-primary:not(.fi-btn-outlined):not([class*="fi-btn-subtle"]) {
+    background: #C02330 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px -1px rgba(192, 35, 48, 0.30) !important;
+    border: none !important;
+    border-radius: 0.625rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-btn.fi-color-primary:not(.fi-btn-outlined):hover {
+    background: #a81e29 !important;
+    box-shadow: 0 6px 16px -1px rgba(192, 35, 48, 0.38) !important;
+    transform: translateY(-1px);
+}
+
+/* Danger Button */
+.fi-btn.fi-color-danger:not(.fi-btn-outlined) {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px -1px rgba(225, 29, 72, 0.35) !important;
+    border-radius: 0.625rem !important;
+}
+
+/* Success Button */
+.fi-btn.fi-color-success:not(.fi-btn-outlined) {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px -1px rgba(16, 185, 129, 0.35) !important;
+    border-radius: 0.625rem !important;
+}
+
+/* Outlined Buttons */
+.fi-btn.fi-btn-outlined {
+    border-radius: 0.625rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-btn.fi-btn-outlined:hover {
+    transform: translateY(-1px);
+}
+
+/* ====================================================================
+   5. TABLES & DATA
+   ==================================================================== */
+
+.fi-ta {
+    border-radius: 1rem !important;
+    overflow: hidden !important;
+}
+
+.fi-ta-header-cell {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 0.73rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.fi-ta-cell,
+.fi-ta-text-item-label {
+    font-weight: 400 !important;
+}
+
+.fi-header-heading {
+    font-weight: 600 !important;
+}
+
+.fi-ta-row {
+    transition: background-color 0.15s ease !important;
+}
+
+.fi-ta-row:hover {
+    background-color: #fdf6f6 !important;
+}
+
+/* ====================================================================
+   6. BADGES & PILLS
+   ==================================================================== */
+
+.fi-badge {
+    border-radius: 9999px !important;
+    font-weight: 500 !important;
+    padding: 0.2rem 0.65rem !important;
+    font-size: 0.75rem !important;
+}
+
+.fi-badge.fi-color-primary {
+    background: #fdf2f3 !important;
+    color: #C02330 !important;
+    border: 1px solid #f3c2c7 !important;
+}
+
+.fi-badge.fi-color-success {
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: #047857 !important;
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+
+.fi-badge.fi-color-danger {
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #b91c1c !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+}
+
+.fi-badge.fi-color-warning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: #b45309 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.fi-badge.fi-color-info {
+    background: rgba(14, 165, 233, 0.12) !important;
+    color: #0369a1 !important;
+    border: 1px solid rgba(14, 165, 233, 0.25) !important;
+}
+
+/* ====================================================================
+   7. FORM INPUTS & FOCUS RINGS
+   ==================================================================== */
+
+.fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 3px rgba(192, 35, 48, 0.14) !important;
+    border-color: #C02330 !important;
+}
+
+/* ====================================================================
+   8. LOGIN PAGE
+   ==================================================================== */
+
+.fi-simple-layout {
+    background: radial-gradient(circle at 10% 20%, rgba(192, 35, 48, 0.06), transparent 40%),
+        #fafafa !important;
+}
+
+.fi-simple-main-ctn>.fi-section,
+.fi-simple-main-ctn>.fi-card {
+    background: #ffffff !important;
+    border-radius: 1.25rem !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 20px 45px -12px rgba(192, 35, 48, 0.10), 0 4px 16px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* ====================================================================
+   9. BUILDER BLOCK PICKER THUMBNAILS & GROUPED DROPDOWN
+   ==================================================================== */
+
+.fi-fo-builder-block-picker .fi-dropdown-list-item-image {
+    width: 3.5rem !important;
+    height: 2.2rem !important;
+    border-radius: 0.375rem !important;
+    background-size: cover !important;
+    background-position: center !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+.fi-fo-builder-block-picker .fi-dropdown-list-item:hover .fi-dropdown-list-item-image {
+    transform: scale(1.04) !important;
+    border-color: #C02330 !important;
+    box-shadow: 0 2px 6px rgba(204, 41, 54, 0.2) !important;
+}
+
+.fi-fo-builder-block-picker .fi-dropdown-panel {
+    min-width: 22rem !important;
+    max-width: 28rem !important;
+    max-height: min(26rem, calc(100vh - 12rem)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    border-radius: 0.875rem !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    z-index: 50 !important;
+}
+
+
+/* ====================================================================
+   10. VERY LIGHT GLOBAL THEME + HOME LEFT SECTION LIST (10 Dec 2026)
+   ==================================================================== */
+body,
+.fi-body,
+.fi-main {
+    background: #fafafa !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+aside.fi-sidebar {
+    background: #ffffff !important;
+}
+
+/* Home edit uses Filament vertical tabs: section list on the left,
+   selected section form on the right (PageForm ->vertical() for slug
+   'home' only). Other pages keep Filament's default horizontal tabs.
+   Style the tab items like a light section list; active item gets a
+   light red tint with brand-red text. */
+.fi-sc-tabs-tab,
+.fi-tabs-item {
+    white-space: nowrap !important;
+    text-align: left !important;
+    border-radius: 0.625rem !important;
+}
+
+.fi-sc-tabs-tab.fi-active,
+.fi-tabs-item.fi-active,
+.fi-sc-tabs-tab[aria-selected="true"],
+.fi-tabs-item[aria-selected="true"] {
+    background: #fdf2f3 !important;
+    color: #C02330 !important;
+    font-weight: 500 !important;
+}
+
+.fi-sc-tabs-tab.fi-active svg,
+.fi-tabs-item.fi-active svg,
+.fi-sc-tabs-tab[aria-selected="true"] svg,
+.fi-tabs-item[aria-selected="true"] svg {
+    color: #C02330 !important;
+}
+
+/* Save buttons on the right side */
+.fi-form-actions,
+.fi-sc-actions,
+form .fi-ac {
+    justify-content: flex-end !important;
+}
+
+/* Compact repeaters for tiny text (countries, links) */
+.compact-repeater .fi-fo-repeater-item {
+    padding: 0.5rem !important;
+}
+
+.compact-repeater .fi-fo-repeater-item-header {
+    padding: 0.25rem 0.5rem !important;
+    min-height: 0 !important;
+}
+
+.compact-repeater .fi-fo-field-wrp-label {
+    display: none !important;
+}
+
+/* Active/Hide toggle: section ke uper right side (jahan pehle Save tha) */
+.cms-active-row {
+    display: flex !important;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: -2.9rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 5;
+}
+
+.cms-active-row .fi-fo-field-wrp-label {
+    margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+    .cms-active-row {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Section footer Save Changes hamesha right side */
+.fi-sc-section-footer,
+.fi-section-footer {
+    justify-content: flex-end !important;
+}
+
+/* Drag-drop: repeater item header pakarne par grab cursor, handle saaf dikhe */
+.fi-fo-repeater-item-header {
+    cursor: grab;
+}
+
+.fi-fo-repeater-item-header:active {
+    cursor: grabbing;
+}
+
+.compact-repeater .fi-fo-repeater-item-header {
+    min-height: 2rem !important;
+}
+
+/* Save Changes hamesha bottom RIGHT, Cancel ke barabar wali side */
+.fi-sc-section-footer,
+.fi-section-footer,
+[class*="section-footer"],
+.fi-form-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+}
+
+/* Image preview par click = image change (cursor se pata chale) */
+.filepond--item {
+    cursor: pointer;
+}
+
+/* Our Clients: logo images choti tiles, grid mein ek saath */
+.logo-grid-repeater .fi-fo-repeater-item {
+    padding: 0.5rem !important;
+}
+
+.logo-grid-repeater .fi-fo-repeater-item-header {
+    padding: 0.15rem 0.25rem !important;
+    min-height: 0 !important;
+    font-size: 0.8rem;
+    cursor: grab;
+}
+
+.logo-grid-repeater .fi-fo-repeater-item-header:active {
+    cursor: grabbing;
+}
+
+.logo-grid-repeater .filepond--root {
+    min-height: 0 !important;
+    margin-bottom: 0.35rem !important;
+}
+
+.logo-grid-repeater .filepond--panel-root {
+    min-height: 0 !important;
+}
+
+.logo-grid-repeater .filepond--image-preview-wrapper,
+.logo-grid-repeater .filepond--image-preview {
+    height: 84px !important;
+}
+
+.logo-grid-repeater .filepond--item {
+    height: 84px !important;
+}
+
+.logo-grid-repeater .filepond--file-info {
+    display: none !important;
+}
+
+.logo-grid-repeater .logo-name-input input,
+.logo-grid-repeater input[type="text"] {
+    font-size: 0.8rem !important;
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+    text-align: center;
+}
+
+/* Uper wala "Our Clients > Edit" breadcrumb text khatam (saare CMS pages saaf) */
+.fi-breadcrumbs,
+.fi-header-breadcrumbs,
+nav[aria-label="Breadcrumb"],
+nav[aria-label="Breadcrumbs"] {
+    display: none !important;
+}
+
+/* Logo tiles: image/name tile ke andar poori width, bahar na nikle */
+.logo-grid-repeater .fi-fo-repeater-item {
+    overflow: hidden;
+}
+
+.logo-grid-repeater .filepond--root,
+.logo-grid-repeater .fi-fo-field-wrp,
+.logo-grid-repeater input[type="text"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+.logo-grid-repeater .filepond--drop-label label {
+    font-size: 0.75rem !important;
+    white-space: normal !important;
+    text-align: center;
+    padding: 0 0.25rem;
+}
+
+.logo-grid-repeater .filepond--image-preview {
+    object-fit: contain;
+}
+
+/* ====================================================================
+   11. IMAGE PREVIEWS SAAF - koi red/black/gray shade nahi (11 Dec 2026)
+   FilePond by default item ke peeche dark panel aur image ke uper
+   gradient overlay lagata hai, jis se image kaali/laal si dikhti thi.
+   Ab background white, overlay khatam, image asal rang mein saaf.
+   ==================================================================== */
+
+/* Item/panel ka dark background khatam - har state mein white
+   (idle gray, error red, complete green - sab white) */
+.filepond--panel-background,
+.filepond--item-panel,
+.filepond--item .filepond--panel-background,
+[data-filepond-item-state] .filepond--item-panel,
+[data-filepond-item-state] .filepond--panel-background {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    box-shadow: inset 0 0 0 1px #e2e8f0 !important;
+}
+
+/* Upload box (khaali jagah) bhi halka saaf, dark nahi */
+.filepond--panel-root {
+    background: #f8fafc !important;
+    background-image: none !important;
+}
+
+/* Image ke uper wala gradient overlay bilkul khatam
+   (idle/success/failure - teeno) */
+.filepond--image-preview-overlay,
+.filepond--image-preview-overlay-idle,
+.filepond--image-preview-overlay-success,
+.filepond--image-preview-overlay-failure,
+[class*="filepond--image-preview-overlay"] {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* Koi ::before/::after gradient bhi image par na aaye */
+.filepond--item::before,
+.filepond--item::after,
+.filepond--file::before,
+.filepond--file::after,
+.filepond--image-preview-wrapper::before,
+.filepond--image-preview-wrapper::after,
+.filepond--file-info::before,
+.filepond--file-info::after {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Image asal rang mein - na halki, na filter */
+.filepond--image-preview-wrapper,
+.filepond--image-preview {
+    background: #ffffff !important;
+}
+
+.filepond--image-preview img,
+.filepond--image-preview canvas,
+.filepond--image-preview bitmap {
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+/* Filename/size: image ke uper dark text, choti si white pill mein
+   taake saaf parha jaye aur image bhi na chhupe */
+.filepond--file {
+    color: #1e293b !important;
+}
+
+.filepond--file-info {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.5rem !important;
+    margin: 0.35rem 0 0 0.35rem;
+    max-width: calc(100% - 3.5rem);
+}
+
+.filepond--file-info-main,
+.filepond--file-info-sub,
+.filepond--file-status-main,
+.filepond--file-status-sub {
+    color: #1e293b !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.filepond--file-info-sub,
+.filepond--file-status-sub {
+    color: #64748b !important;
+}
+
+.filepond--file-status {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.5rem !important;
+}
+
+/* Cross (remove) button saaf dikhe - white gol, dark nishan */
+.filepond--file-action-button {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15) !important;
+    opacity: 1 !important;
+}
+
+.filepond--file-action-button:hover {
+    background: #fdf2f3 !important;
+    color: #C02330 !important;
+    border-color: #C02330 !important;
+}
+
+.filepond--file-action-button svg {
+    color: inherit !important;
+}
+
+/* Loading/progress wala dark ghaira bhi halka */
+.filepond--progress-indicator {
+    color: #94a3b8 !important;
+}
+
+.filepond--drip {
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+/* ====================================================================
+   12. IMAGE KA NAAM PHOTO PAR NAHI - chehra saaf dikhe (11 Dec 2026)
+   FilePond filename + size wali pill photo ke uper lagata tha, jis se
+   Testimonials/Team waghera mein chehra chhup jata tha. Jahan image
+   preview hai wahan naam/size bilkul hide; sirf photo aur cross button.
+   Upload ho raha ho ya error aaye to status neeche dikhega, chehre par nahi.
+   ==================================================================== */
+.filepond--item:has(.filepond--image-preview) .filepond--file-info,
+.filepond--item:has(img) .filepond--file-info,
+.filepond--item:has(canvas) .filepond--file-info {
+    display: none !important;
+}
+
+/* Status (uploading/error) bhi chehre par nahi - neeche choti strip */
+.filepond--item:has(.filepond--image-preview) .filepond--file-status {
+    top: auto !important;
+    bottom: 0.35rem !important;
+    right: 0.35rem !important;
+    left: auto !important;
+    transform: none !important;
+    font-size: 0.7rem !important;
+}
+
+/* Cross button uper right kone mein, chehre se door */
+.filepond--item:has(.filepond--image-preview) .filepond--action-remove-item {
+    left: auto !important;
+    right: 0.35rem !important;
+    top: 0.35rem !important;
+    z-index: 10 !important;
+}
+
+/* ====================================================================
+   13. PAGE HEADER ACTIONS (Back to ... + View Live Page) - Top Right
+   ==================================================================== */
+.fi-header-actions {
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+}
+
+.cms-header-btn {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #f1d5d8 !important;
+    border-radius: 0.625rem !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.cms-header-btn:hover {
+    background: #fff5f6 !important;
+    color: #C02330 !important;
+    border-color: #C02330 !important;
+    box-shadow: 0 3px 10px -2px rgba(192, 35, 48, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+.cms-header-btn svg {
+    color: #C02330 !important;
+}
+
+/* Status dropdown in General Information top-right (same spot as Active toggle) */
+.cms-status-select-row {
+    margin-top: -3.25rem;
+    margin-bottom: 1rem;
+    z-index: 20;
+}
+
+.cms-status-select-row .fi-fo-field-wrp-content,
+.cms-status-select-row .fi-input-wrp {
+    width: 8.5rem !important;
+    min-width: 8.5rem !important;
+}
+
+@media (max-width: 640px) {
+    .cms-status-select-row {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Select dropdown option text: clean black (#111827) instead of primary red */
+.fi-fo-select [role="listbox"] [role="option"],
+.fi-fo-select [role="listbox"] [role="option"] *,
+.fi-select-input-option,
+.fi-select-input-option *,
+.choices__list--dropdown .choices__item,
+.choices__list--dropdown .choices__item * {
+    color: #111827 !important;
+}
