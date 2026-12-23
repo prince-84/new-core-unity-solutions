@@ -66,29 +66,43 @@
                         </svg>
                     </a>
 
-                    <!-- Mega Dropdown Menu -->
+                    <!-- Mega Dropdown Menu (2 Columns: Services & Industries) -->
                     <div id="servicesMegaMenu"
-                         class="fixed top-[66px] left-1/2 -translate-x-1/2 w-[95vw] max-w-7xl pt-3 opacity-0 invisible group-hover/services:opacity-100 group-hover/services:visible group-hover/services:pointer-events-auto pointer-events-none transition-all duration-200 ease-out z-[100]">
+                         class="fixed top-[66px] left-1/2 -translate-x-1/2 w-[95vw] max-w-3xl pt-3 opacity-0 invisible group-hover/services:opacity-100 group-hover/services:visible group-hover/services:pointer-events-auto pointer-events-none transition-all duration-200 ease-out z-[100]">
                         <div class="bg-white rounded-[28px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 p-8 md:p-9 text-gray-900 max-h-[85vh] overflow-y-auto">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
-                                @foreach([1, 2, 3, 4] as $colIndex)
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+                                @foreach([1, 2] as $colIndex)
                                 <div class="flex flex-col space-y-6">
                                     @foreach($megaColumns[$colIndex] as $cat)
                                     @php $catHref = \App\Models\MenuSection::resolveHref($cat); @endphp
                                     <div>
+                                        @if($catHref === '#')
+                                        <div class="bg-[#fef2f2] text-gray-900 px-3.5 py-1.5 rounded-lg inline-flex items-center gap-2 mb-3 font-bold text-[13.5px]">
+                                            {!! \App\Models\MenuSection::categoryIconSvg($cat['icon'] ?? 'megaphone') !!}
+                                            <span>{{ $cat['title'] }}</span>
+                                        </div>
+                                        @else
                                         <a href="{{ $catHref }}" class="bg-[#fef2f2] hover:bg-red-100 text-gray-900 px-3.5 py-1.5 rounded-lg inline-flex items-center gap-2 mb-3 font-bold text-[13.5px] transition-colors">
                                             {!! \App\Models\MenuSection::categoryIconSvg($cat['icon'] ?? 'megaphone') !!}
                                             <span>{{ $cat['title'] }}</span>
                                         </a>
+                                        @endif
                                         @if(!empty($cat['items']))
                                         <ul class="space-y-1.5 pl-2 text-[12.5px] text-gray-600">
                                             @foreach($cat['items'] as $sub)
                                             @php $subHref = \App\Models\MenuSection::resolveHref($sub); @endphp
                                             <li>
+                                                @if($subHref === '#')
+                                                <span class="text-gray-600 flex items-start gap-1.5">
+                                                    <span class="text-gray-400">•</span>
+                                                    <span>{{ $sub['label'] }}</span>
+                                                </span>
+                                                @else
                                                 <a href="{{ $subHref }}" class="hover:text-[#BE1C2A] transition-colors flex items-start gap-1.5">
                                                     <span class="text-gray-400">•</span>
                                                     <span>{{ $sub['label'] }}</span>
                                                 </a>
+                                                @endif
                                             </li>
                                             @endforeach
                                         </ul>

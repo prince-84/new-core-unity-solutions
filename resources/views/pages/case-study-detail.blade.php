@@ -141,6 +141,7 @@
                         @endforeach
                     </div>
                 </div>
+                @include('partials.faq_schema', ['items' => $caseStudy->faqs])
                 @endif
 
                 <!-- Gallery Screenshots -->

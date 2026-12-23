@@ -89,7 +89,7 @@
             </article>
 
             <!-- RIGHT COLUMN: AUTO STICKY SIDEBAR (4 COLUMNS) -->
-            <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-28 self-start">
+            <aside class="hidden lg:block lg:col-span-4 space-y-8 lg:sticky lg:top-28 self-start">
                 <div>
                     <h4 class="font-bold text-base text-black mb-3">
                         Contact With Us Now !

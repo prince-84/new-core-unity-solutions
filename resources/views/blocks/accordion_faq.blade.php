@@ -54,3 +54,4 @@
         @endif
     </div>
 </section>
+@include('partials.faq_schema', ['items' => $faqs])

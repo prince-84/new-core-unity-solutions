@@ -61,10 +61,9 @@
              style="background: radial-gradient(ellipse 70% 50% at 50% 20%, rgba(130, 20, 30, 0.35) 0%, rgba(70, 10, 16, 0.22) 35%, rgba(15, 2, 4, 0.6) 70%, #000000 95%), #000000;">
         <div class="max-w-4xl mx-auto flex flex-col items-center relative z-10">
             @if(!empty($sHero['title']))
-            <div class="inline-flex items-center gap-3 mb-4">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#BE1C2A] shadow-[0_0_10px_rgba(190,28,42,0.8)] shrink-0"></span>
+            <div class="mb-4">
                 <h1 class="text-2xl sm:text-3xl lg:text-[32px] font-semibold tracking-tight text-white">
-                    {{ $sHero['title'] }}
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#BE1C2A] shadow-[0_0_10px_rgba(190,28,42,0.8)] align-middle mr-2 -mt-0.5"></span>{{ $sHero['title'] }}
                 </h1>
             </div>
             @endif
@@ -119,7 +118,7 @@
                     @endif
 
                     @if($hasText($sIntro['content'] ?? null))
-                    <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
+                    <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
                         {!! \App\Models\IndustryPage::richHtml($sIntro['content']) !!}
                     </div>
                     @endif
@@ -145,7 +144,7 @@
                 </h3>
                 @endif
                 @if($hasText($sIntro['bottom_content'] ?? null))
-                <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-[13px] sm:text-[14px] text-gray-600 leading-[1.8] max-w-5xl">
+                <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-[13px] sm:text-[14px] text-gray-600 leading-[1.8] max-w-5xl">
                     {!! \App\Models\IndustryPage::richHtml($sIntro['bottom_content']) !!}
                 </div>
                 @endif
@@ -285,7 +284,7 @@
             @endif
 
             @if($hasText($sWhy['intro_content'] ?? null))
-            <div class="max-w-[1160px] mx-auto [&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[13.5px] leading-[1.8] mb-12">
+            <div class="max-w-[1160px] mx-auto [&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[13.5px] leading-[1.8] mb-12">
                 {!! \App\Models\IndustryPage::richHtml($sWhy['intro_content']) !!}
             </div>
             @endif
@@ -360,12 +359,12 @@
     <!-- SECTION 9: OUR PROCESS (4 CARDS)                         -->
     <!-- ======================================================== -->
     @if(($sProc['is_active'] ?? true) && ($anyText($sProc, ['badge', 'title']) || !empty($procSteps)))
-    <section class="w-full bg-white text-black py-24 px-6 md:px-12 lg:px-24">
+    <section class="w-full bg-white text-black py-24 px-6 md:px-12 lg:px-24 font-sans">
         <div class="max-w-[1300px] mx-auto flex flex-col items-center">
             @if(!empty($sProc['badge']))
             <div class="flex items-center gap-3 mb-6">
                 <div class="w-2.5 h-2.5 bg-[#BE1C2A] rounded-full shadow-[0_0_12px_2px_rgba(190, 28, 42,0.6)]"></div>
-                <h3 class="text-sm md:text-[15px] font-bold tracking-[0.1em] text-gray-500 uppercase">{{ $sProc['badge'] }}</h3>
+                <h3 class="text-xs sm:text-sm font-bold tracking-[0.15em] text-gray-500 uppercase">{{ $sProc['badge'] }}</h3>
             </div>
             @endif
 
@@ -380,10 +379,10 @@
                 @foreach($procSteps as $step)
                 <div class="flex flex-col bg-[#f8f9fa] hover:bg-[#BE1C2A] transition-colors duration-300 rounded-[20px] p-8 border border-gray-100 hover:border-transparent group cursor-pointer">
                     <div class="w-12 h-12 bg-[#3f3f46] rounded-[14px] flex items-center justify-center mb-8">
-                        <span class="text-white text-lg font-bold">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="text-white text-base font-semibold">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                     </div>
-                    <h4 class="text-[22px] font-bold text-[#1f1f1f] group-hover:text-white transition-colors duration-300 mb-3">{{ $step['title'] ?? '' }}</h4>
-                    <p class="text-gray-500 group-hover:text-white/90 transition-colors duration-300 text-[15px] leading-relaxed">{{ $step['description'] ?? '' }}</p>
+                    <h4 class="text-[18px] sm:text-[20px] font-semibold text-[#1f1f1f] group-hover:text-white transition-colors duration-300 mb-2.5 leading-snug">{{ $step['title'] ?? '' }}</h4>
+                    <p class="text-gray-600 group-hover:text-white/90 transition-colors duration-300 text-[13.5px] sm:text-[14px] leading-relaxed">{{ $step['description'] ?? '' }}</p>
                 </div>
                 @endforeach
             </div>

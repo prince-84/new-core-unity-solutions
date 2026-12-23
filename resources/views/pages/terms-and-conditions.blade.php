@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Terms and Conditions | CoreUnity Solutions')
 @section('meta_description', 'Read the CoreUnity Solutions terms and conditions for using our website and our digital marketing, web development and branding services.')
@@ -42,18 +42,16 @@
         <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
             <!-- Left Column: Terms Sections -->
-            <div class="lg:col-span-8 space-y-10 text-left">
+            <div class="lg:col-span-8 space-y-8 text-left">
 
-                <div id="term-intro" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Overview</span>
+                <div id="term-intro" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Great partnerships run on clear expectations.</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         These Terms explain how you may use our website and how we work together. By using coreunitysolutions.com or engaging CoreUnity Solutions you agree to them. If you act for a business, you confirm that you have authority to bind it.
                     </p>
                 </div>
 
-                <div id="term-1" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 01</span>
+                <div id="term-1" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Definitions and order of priority</h2>
                     <ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-gray-600 leading-[1.7] mb-3">
                         <li>“CoreUnity Solutions” or “we” means the legal entity operating under the CoreUnity Solutions name and providing the services described in the applicable Proposal.</li>
@@ -64,8 +62,7 @@
                     </p>
                 </div>
 
-                <div id="term-2" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 02</span>
+                <div id="term-2" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Our services</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         Our services include digital marketing, SEO, generative engine optimization, pay-per-click advertising, social media and influencer marketing, branding, creative design, web, ecommerce and app development, chatbots, AI, and virtual and augmented reality.
@@ -75,16 +72,14 @@
                     </p>
                 </div>
 
-                <div id="term-3" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 03</span>
+                <div id="term-3" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Getting started</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         A project begins once the Proposal is accepted in writing and any required advance payment is received. Electronic acceptance, including by email, is valid to the extent permitted by law.
                     </p>
                 </div>
 
-                <div id="term-4" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 04</span>
+                <div id="term-4" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Changes and approvals</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         Ideas evolve, and we welcome that. Requests outside the agreed scope may change the price or timeline, and we will confirm these in writing before starting the extra work. Unless the Proposal specifies otherwise, the number of included revision rounds will be confirmed before work begins.
@@ -94,8 +89,7 @@
                     </p>
                 </div>
 
-                <div id="term-5" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 05</span>
+                <div id="term-5" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Your responsibilities</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">You agree to:</p>
                     <ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-gray-600 leading-[1.7] mb-3">
@@ -111,8 +105,7 @@
                     </p>
                 </div>
 
-                <div id="term-6" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 06</span>
+                <div id="term-6" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Fees and payment</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         Fees, currency and payment dates appear in the Proposal or invoice. Unless stated otherwise, invoices are due within seven days. Taxes, including UAE VAT or applicable Pakistani taxes, are added where required.
@@ -122,8 +115,7 @@
                     </p>
                 </div>
 
-                <div id="term-7" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 07</span>
+                <div id="term-7" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Cancellation and refunds</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         Either party may end a monthly retainer with 30 days’ written notice, subject to any minimum term in the Proposal. Project cancellations must also be in writing.
@@ -136,8 +128,7 @@
                     </p>
                 </div>
 
-                <div id="term-8" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 08</span>
+                <div id="term-8" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Marketing results</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         We commit to skill, care and honest reporting. We cannot guarantee rankings, AI search mentions, traffic, leads, sales, followers or return on advertising spend. These depend on competition, budget, market conditions, your product and platform algorithms.
@@ -147,8 +138,7 @@
                     </p>
                 </div>
 
-                <div id="term-9" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 09</span>
+                <div id="term-9" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Third-party platforms and influencers</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         Search engines, social networks, app stores, hosts and payment providers set their own rules. They may reject advertisements, change features, suspend accounts or suffer outages. We will help where we reasonably can, but we do not control their decisions.
@@ -158,16 +148,14 @@
                     </p>
                 </div>
 
-                <div id="term-10" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 10</span>
+                <div id="term-10" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Acceptable content</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         We may decline or stop work that is unlawful, misleading, defamatory, hateful, infringing, harmful or contrary to public morals or platform rules in a relevant market. We may also refuse fake reviews, bought engagement and spam.
                     </p>
                 </div>
 
-                <div id="term-11" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 11</span>
+                <div id="term-11" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Intellectual property</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         You keep ownership of the materials you supply and allow us to use them to deliver your project. Once you have paid in full, ownership of the final Deliverables created specifically for you transfers to you, unless the Proposal states otherwise.
@@ -180,24 +168,21 @@
                     </p>
                 </div>
 
-                <div id="term-12" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 12</span>
+                <div id="term-12" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Confidentiality and data</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         Each party will protect the other’s non-public business information and use it only for the engagement, unless disclosure is required by law. Our Privacy Policy explains how we handle personal information. Where our services involve processing personal data on a client's behalf, the parties will enter into an appropriate data processing agreement setting out their respective responsibilities, in accordance with applicable data protection laws.
                     </p>
                 </div>
 
-                <div id="term-13" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 13</span>
+                <div id="term-13" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Website use</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         Do not misuse our website, attempt unauthorized access, introduce malicious code, scrape it in a disruptive way or copy our content for commercial use without permission. We do not guarantee that the site will always be available or error-free.
                     </p>
                 </div>
 
-                <div id="term-14" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 14</span>
+                <div id="term-14" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Liability and indemnity</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         To the fullest extent permitted by law, we are not liable for indirect or consequential loss, or loss of profit, goodwill or data. Our total liability for a claim relating to services is limited to the service fees paid to us for those services in the three months before the event giving rise to it.
@@ -210,16 +195,14 @@
                     </p>
                 </div>
 
-                <div id="term-15" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 15</span>
+                <div id="term-15" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Events beyond control</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         Neither party is liable for delay caused by events reasonably beyond its control, such as natural disasters, government action, internet or power failures, cyberattacks or major platform outages. This does not cancel payment for work already performed.
                     </p>
                 </div>
 
-                <div id="term-16" class="scroll-mt-28 pb-8 border-b border-gray-100">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 16</span>
+                <div id="term-16" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Disputes and governing law</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         Please talk to us first. Both parties will try to resolve a dispute in good faith within 30 days of written notice. These Terms are governed by the laws of the Emirate of Dubai and the applicable federal laws of the UAE. The courts of Dubai have jurisdiction, subject to any mandatory rights or rules that apply in Pakistan or elsewhere.
@@ -227,7 +210,6 @@
                 </div>
 
                 <div id="term-17" class="scroll-mt-28">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#BE1C2A] block mb-2">Section 17</span>
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">General terms and contact</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-4">
                         If one provision is unenforceable, the others remain in effect. A delay in enforcing a right does not waive it. We may update these Terms; changes will not alter an accepted Proposal without written agreement.
@@ -281,28 +263,6 @@
 
         </div>
     </section>
-
-    <!-- Section 3: Terms & Conditions FAQs -->
-    @php
-        $termsFaqSection = (object) [
-            'is_active' => true,
-            'title' => 'Terms and Conditions FAQs',
-            'description' => 'Quick answers to common questions about project proposals, revisions, cancellations, refunds and ownership.',
-            'items' => [
-                ['question' => 'Do you guarantee first-page rankings?', 'answer' => 'No. We promise careful work and honest reporting, not rankings.'],
-                ['question' => 'Is ad spend included in your fee?', 'answer' => 'Only if your Proposal expressly says so.'],
-                ['question' => 'How many revisions do I get?', 'answer' => 'Limited per item, depending on your Proposal.'],
-                ['question' => 'Can I cancel a monthly retainer?', 'answer' => 'Yes, with 30 days’ written notice, subject to any minimum term.'],
-                ['question' => 'Will I get a refund?', 'answer' => 'Unused advances are refundable after completed work and committed costs.'],
-                ['question' => 'Who owns my website or designs?', 'answer' => 'You own custom final Deliverables after full payment, subject to section 11.'],
-                ['question' => 'Can my project scope change?', 'answer' => 'Yes. We confirm any new cost and timeline first.'],
-                ['question' => 'What if a platform suspends my account?', 'answer' => 'We will help where possible, but the platform makes the decision.'],
-                ['question' => 'Can you work with clients in Pakistan?', 'answer' => 'Yes. Mandatory Pakistani rules continue to apply where relevant.'],
-                ['question' => 'How do I raise a complaint?', 'answer' => 'Email us with your project name and concern so we can resolve it.'],
-            ],
-        ];
-    @endphp
-    @include('partials.digital_strategy_faqs', ['faqSection' => $termsFaqSection])
 
 </div>
 @endsection

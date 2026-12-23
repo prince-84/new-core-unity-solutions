@@ -84,7 +84,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6 flex flex-col">
-                    <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
+                    <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
                         {!! \App\Models\IndustryPage::richHtml($sAgency['content'] ?? '') !!}
                     </div>
                     @if(!empty($sAgency['button_text']))
@@ -160,7 +160,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6 flex flex-col">
-                    <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_ol]:mb-4 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
+                    <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_ol]:mb-4 text-gray-600 text-[13px] sm:text-[14px] leading-[1.8]">
                         {!! \App\Models\IndustryPage::richHtml($sGrowth['content'] ?? '') !!}
                     </div>
                 </div>
@@ -329,7 +329,7 @@
             @endif
 
             @if(!empty($sWhyUse['intro_content']))
-            <div class="[&_p]:m-0 [&_p]:max-w-[1060px] [&_p]:mx-auto text-xs sm:text-[13px] text-gray-500 leading-relaxed mb-10">
+            <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_p]:max-w-[1060px] [&_p]:mx-auto text-xs sm:text-[13px] text-gray-500 leading-relaxed mb-10">
                 {!! \App\Models\IndustryPage::richHtml($sWhyUse['intro_content']) !!}
             </div>
             @endif

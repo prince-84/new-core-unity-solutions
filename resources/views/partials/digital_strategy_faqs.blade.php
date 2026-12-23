@@ -69,4 +69,7 @@
             };
         }
     </script>
+    @if(empty($skipSchema))
+        @include('partials.faq_schema', ['items' => $faqItems])
+    @endif
     @endif

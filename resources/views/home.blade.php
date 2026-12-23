@@ -18,6 +18,15 @@
     <meta property="og:title" content="{{ $homeTitle }}">
     <meta property="og:description" content="{{ $homeDescription }}">
     <meta property="og:url" content="{{ $homeCanonical }}">
+    @php
+        $homeFaqItems = !empty($faqSection?->items) && is_array($faqSection->items)
+            ? array_values($faqSection->items)
+            : \App\Models\FaqSection::defaultItems();
+        $homeFaqVisible = !isset($faqSection) || $faqSection === null || $faqSection->is_active !== false;
+    @endphp
+    @if($homeFaqVisible)
+        @include('partials.faq_schema', ['items' => $homeFaqItems, 'inline' => true])
+    @endif
     
     <!-- Global SEO Indexing Control -->
     @php
@@ -28,6 +37,8 @@
     @else
         <meta name="robots" content="noindex, nofollow">
     @endif
+
+    @include('partials.head_tracking')
     
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : '2' }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : '2' }}">
@@ -518,7 +529,7 @@
     @include('partials.editorial_seo_section', ['longContentSection' => $longContentSection ?? null])
 
     <!-- Digital Strategy Development FAQs Section (Shared Global Component) -->
-    @include('partials.digital_strategy_faqs', ['faqSection' => $faqSection ?? null])
+    @include('partials.digital_strategy_faqs', ['faqSection' => $faqSection ?? null, 'skipSchema' => true])
 
     <script>
         function toggleFaqRow(button) {

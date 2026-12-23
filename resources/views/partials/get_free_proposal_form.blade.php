@@ -15,10 +15,10 @@
                 <span class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-4 block">
                     — START THE CONVERSATION
                 </span>
-                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.12] tracking-tight mb-6">
-                    Get<br>
+                <h2 class="text-[21px] sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.22] sm:leading-[1.12] tracking-tight mb-4 sm:mb-6">
+                    Get<br class="hidden sm:inline">
                     My FREE<br>
-                    <span class="text-[#BE1C2A]">Digital<br>Marketing</span><br>
+                    <span class="text-[#BE1C2A]">Digital<br class="hidden sm:inline"> Marketing</span><br class="hidden sm:inline">
                     Proposal
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-sm">

@@ -122,7 +122,7 @@
                 </h3>
                 @endif
 
-                <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-xs sm:text-sm text-gray-700 leading-relaxed font-normal mb-8">
+                <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-xs sm:text-sm text-gray-700 leading-relaxed font-normal mb-8">
                     {!! \App\Models\IndustryPage::richHtml($dLocal['content'] ?? '') !!}
                 </div>
 
@@ -194,7 +194,7 @@
                     </h3>
                     @endif
 
-                    <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
+                    <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
                         {!! \App\Models\IndustryPage::richHtml($dAll['content'] ?? '') !!}
                     </div>
                 </div>
@@ -357,7 +357,7 @@
                             {{ $row['title'] }}
                         </span>
                         @endif
-                        <div class="[&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-3 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mt-3 [&_ol]:space-y-1.5 text-[13px] sm:text-sm text-gray-600 leading-relaxed font-normal">
+                        <div class="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-3 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mt-3 [&_ol]:space-y-1.5 text-[13px] sm:text-sm text-gray-600 leading-relaxed font-normal">
                             {!! \App\Models\IndustryPage::richHtml($row['content'] ?? '') !!}
                         </div>
                     </div>

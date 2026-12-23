@@ -297,8 +297,8 @@
 
             </div>
 
-            <!-- Single Outer Bordered Container for Article Rows -->
-            <div id="articlesListContainer" class="w-full bg-white border border-gray-200/90 rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-100">
+            <!-- Single Outer Bordered Container for Article Rows (Horizontal Slider on Mobile, Vertical List on sm+) -->
+            <div id="articlesListContainer" class="w-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:block sm:bg-white sm:border sm:border-gray-200/90 sm:rounded-3xl sm:overflow-hidden sm:shadow-sm sm:divide-y sm:divide-gray-100 sm:pb-0">
                 
                 @php
                     $latestArticles = $cmsPosts->map(function ($p) {
@@ -315,7 +315,7 @@
                 @endphp
 
                 @foreach($latestArticles as $article)
-                <div class="blog-article-row p-4 sm:p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-5 hover:bg-gray-50/80 transition-colors group"
+                <div class="blog-article-row w-[88%] shrink-0 snap-center bg-white border border-gray-200/90 rounded-2xl shadow-sm sm:w-auto sm:shrink sm:bg-transparent sm:border-0 sm:rounded-none sm:shadow-none p-4 sm:p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-5 hover:bg-gray-50/80 transition-colors group"
                      data-category="{{ $article['cat'] }}"
                      data-title="{{ strtolower($article['title']) }}"
                      data-author="{{ strtolower($article['author']) }}">
@@ -362,6 +362,9 @@
                 </div>
 
             </div>
+
+            <!-- Mobile Slider Pagination Dots -->
+            <div id="blogSliderDots" class="flex sm:hidden items-center justify-center gap-2 mt-4"></div>
 
             <!-- Centered Show More Articles Button -->
             <div class="mt-10 flex justify-center" id="showMoreContainer">
@@ -504,6 +507,121 @@
                 showMoreContainer.classList.add('hidden');
             }
         }
+
+        // Sync Mobile Slider Dots & Auto-Slide
+        const listContainer = document.getElementById('articlesListContainer');
+        if (listContainer) {
+            listContainer.scrollTo({ left: 0, behavior: 'auto' });
+        }
+        blogSliderActiveIndex = 0;
+        renderBlogSliderDots();
+        restartBlogSliderAuto();
+    }
+
+    var blogSliderAutoTimer = null;
+    var blogSliderActiveIndex = 0;
+
+    function getVisibleBlogCards() {
+        return Array.from(document.querySelectorAll('#articlesListContainer .blog-article-row:not(.hidden)'));
+    }
+
+    function renderBlogSliderDots() {
+        const dotsWrap = document.getElementById('blogSliderDots');
+        const cards = getVisibleBlogCards();
+        if (!dotsWrap) return;
+
+        dotsWrap.innerHTML = '';
+        if (cards.length <= 1) {
+            dotsWrap.classList.add('hidden');
+            return;
+        }
+        dotsWrap.classList.remove('hidden');
+
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Article ' + (idx + 1));
+            dot.className = idx === blogSliderActiveIndex
+                ? 'h-2 w-6 rounded-full bg-[#BE1C2A] transition-all duration-300 cursor-pointer'
+                : 'h-2 w-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer';
+            dot.onclick = () => goToBlogSlide(idx, false);
+            dotsWrap.appendChild(dot);
+        });
+    }
+
+    function updateBlogSliderDotsActive(index) {
+        blogSliderActiveIndex = index;
+        const dotsWrap = document.getElementById('blogSliderDots');
+        if (!dotsWrap) return;
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+            dot.className = idx === index
+                ? 'h-2 w-6 rounded-full bg-[#BE1C2A] transition-all duration-300 cursor-pointer'
+                : 'h-2 w-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer';
+        });
+    }
+
+    function goToBlogSlide(index, isAuto = false) {
+        const container = document.getElementById('articlesListContainer');
+        const cards = getVisibleBlogCards();
+        if (!container || cards.length <= 1) return;
+
+        const targetIndex = ((index % cards.length) + cards.length) % cards.length;
+        const cardWidth = cards[0].offsetWidth + 16;
+        container.scrollTo({ left: targetIndex * cardWidth, behavior: 'smooth' });
+        updateBlogSliderDotsActive(targetIndex);
+
+        if (!isAuto) {
+            restartBlogSliderAuto();
+        }
+    }
+
+    function restartBlogSliderAuto() {
+        if (blogSliderAutoTimer) {
+            clearInterval(blogSliderAutoTimer);
+            blogSliderAutoTimer = null;
+        }
+        if (window.innerWidth >= 640) return;
+        if (getVisibleBlogCards().length <= 1) return;
+
+        blogSliderAutoTimer = setInterval(() => {
+            if (window.innerWidth < 640) {
+                goToBlogSlide(blogSliderActiveIndex + 1, true);
+            }
+        }, 4000);
+    }
+
+    function initBlogSliderListeners() {
+        const container = document.getElementById('articlesListContainer');
+        if (!container || container.dataset.sliderInit) return;
+        container.dataset.sliderInit = '1';
+
+        let scrollTimeout = null;
+        container.addEventListener('scroll', () => {
+            if (window.innerWidth >= 640) return;
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const cards = getVisibleBlogCards();
+                if (cards.length <= 1) return;
+                const cardWidth = cards[0].offsetWidth + 16;
+                const idx = Math.min(cards.length - 1, Math.max(0, Math.round(container.scrollLeft / cardWidth)));
+                updateBlogSliderDotsActive(idx);
+            }, 80);
+        }, { passive: true });
+
+        container.addEventListener('touchstart', () => {
+            if (blogSliderAutoTimer) clearInterval(blogSliderAutoTimer);
+        }, { passive: true });
+        container.addEventListener('touchend', () => {
+            restartBlogSliderAuto();
+        }, { passive: true });
+
+        window.addEventListener('resize', restartBlogSliderAuto);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBlogSliderListeners);
+    } else {
+        initBlogSliderListeners();
     }
 
     function toggleShowAllArticles() {

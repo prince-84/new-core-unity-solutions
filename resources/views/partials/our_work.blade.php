@@ -62,9 +62,10 @@
     </div>
 
     <div class="max-w-[1300px] mx-auto px-6 md:px-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" id="ourWorkCardsGrid">
+        <div class="relative">
+            <div class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-8 lg:gap-10 md:overflow-visible md:pb-0" id="ourWorkCardsGrid">
             @foreach($workCards as $cIndex => $card)
-                <div class="our-work-card {{ $card['category'] === 'website' ? '' : 'hidden' }} bg-[#f8f9fa] rounded-[24px] p-8 lg:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 border border-gray-100 shadow-sm relative overflow-hidden group transition-all duration-300"
+                <div class="our-work-card {{ $card['category'] === 'website' ? '' : 'hidden' }} w-[88%] shrink-0 snap-center md:w-auto md:shrink bg-[#f8f9fa] rounded-[24px] p-6 sm:p-8 lg:p-10 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 border border-gray-100 shadow-sm relative overflow-hidden group transition-all duration-300"
                      data-category="{{ $card['category'] }}">
                     <div class="absolute inset-0 z-0 opacity-100 pointer-events-none" style="background-image: url('{{ $card['bg_image_url'] ?? asset('white_bg.png') }}'); background-size: cover; background-position: center center;"></div>
                     
@@ -98,6 +99,9 @@
                     </div>
                 </div>
             @endforeach
+            </div>
+            <!-- Mobile Slider Pagination Dots -->
+            <div id="ourWorkDots" class="flex md:hidden items-center justify-center gap-2 mt-4"></div>
         </div>
         @php
             $initialVisibleCount = collect($workCards)->where('category', 'website')->count();
@@ -109,6 +113,78 @@
 
     <script>
         if (typeof switchOurWorkCategory === 'undefined') {
+            var ourWorkAutoTimer = null;
+            var ourWorkActiveIndex = 0;
+
+            function getVisibleOurWorkCards() {
+                return Array.from(document.querySelectorAll('#ourWorkCardsGrid .our-work-card:not(.hidden)'));
+            }
+
+            function renderOurWorkDots() {
+                const dotsWrap = document.getElementById('ourWorkDots');
+                const cards = getVisibleOurWorkCards();
+                if (!dotsWrap) return;
+
+                dotsWrap.innerHTML = '';
+                if (cards.length <= 1) {
+                    dotsWrap.classList.add('hidden');
+                    return;
+                }
+                dotsWrap.classList.remove('hidden');
+
+                cards.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+                    dot.className = idx === ourWorkActiveIndex
+                        ? 'h-2 w-6 rounded-full bg-[#BE1C2A] transition-all duration-300 cursor-pointer'
+                        : 'h-2 w-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer';
+                    dot.onclick = () => goToOurWorkSlide(idx, false);
+                    dotsWrap.appendChild(dot);
+                });
+            }
+
+            function updateOurWorkDotsActive(index) {
+                ourWorkActiveIndex = index;
+                const dotsWrap = document.getElementById('ourWorkDots');
+                if (!dotsWrap) return;
+                Array.from(dotsWrap.children).forEach((dot, idx) => {
+                    dot.className = idx === index
+                        ? 'h-2 w-6 rounded-full bg-[#BE1C2A] transition-all duration-300 cursor-pointer'
+                        : 'h-2 w-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer';
+                });
+            }
+
+            function goToOurWorkSlide(index, isAuto = false) {
+                const grid = document.getElementById('ourWorkCardsGrid');
+                const cards = getVisibleOurWorkCards();
+                if (!grid || cards.length <= 1) return;
+
+                const targetIndex = ((index % cards.length) + cards.length) % cards.length;
+                const cardWidth = cards[0].offsetWidth + 16;
+                grid.scrollTo({ left: targetIndex * cardWidth, behavior: 'smooth' });
+                updateOurWorkDotsActive(targetIndex);
+
+                if (!isAuto) {
+                    restartOurWorkAutoSlide();
+                }
+            }
+
+            function restartOurWorkAutoSlide() {
+                if (ourWorkAutoTimer) {
+                    clearInterval(ourWorkAutoTimer);
+                    ourWorkAutoTimer = null;
+                }
+                if (window.innerWidth >= 768) return;
+                if (getVisibleOurWorkCards().length <= 1) return;
+
+                ourWorkAutoTimer = setInterval(() => {
+                    if (window.innerWidth < 768) {
+                        goToOurWorkSlide(ourWorkActiveIndex + 1, true);
+                    }
+                }, 4000);
+            }
+
             function switchOurWorkCategory(categoryId, button) {
                 // 1. Reset all tabs
                 document.querySelectorAll('.our-work-tab').forEach(tab => {
@@ -130,11 +206,52 @@
                     }
                 });
 
+                const grid = document.getElementById('ourWorkCardsGrid');
+                if (grid) {
+                    grid.scrollTo({ left: 0, behavior: 'auto' });
+                }
+
                 const emptyState = document.getElementById('ourWorkEmptyState');
                 if (emptyState) {
                     emptyState.classList.toggle('hidden', visibleCount > 0);
                 }
+
+                ourWorkActiveIndex = 0;
+                renderOurWorkDots();
+                restartOurWorkAutoSlide();
             }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                renderOurWorkDots();
+                restartOurWorkAutoSlide();
+
+                const grid = document.getElementById('ourWorkCardsGrid');
+                if (grid) {
+                    let scrollTimeout = null;
+                    grid.addEventListener('scroll', () => {
+                        if (window.innerWidth >= 768) return;
+                        clearTimeout(scrollTimeout);
+                        scrollTimeout = setTimeout(() => {
+                            const cards = getVisibleOurWorkCards();
+                            if (cards.length <= 1) return;
+                            const cardWidth = cards[0].offsetWidth + 16;
+                            const idx = Math.min(cards.length - 1, Math.max(0, Math.round(grid.scrollLeft / cardWidth)));
+                            updateOurWorkDotsActive(idx);
+                        }, 80);
+                    }, { passive: true });
+
+                    grid.addEventListener('touchstart', () => {
+                        if (ourWorkAutoTimer) clearInterval(ourWorkAutoTimer);
+                    }, { passive: true });
+                    grid.addEventListener('touchend', () => {
+                        restartOurWorkAutoSlide();
+                    }, { passive: true });
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                restartOurWorkAutoSlide();
+            });
         }
     </script>
 </section>

@@ -116,7 +116,7 @@
                 @foreach($cityColumns as $column)
                 <div class="flex flex-col gap-3">
                     @foreach($column as $city)
-                        <a href="{{ url($city['url']) }}" class="hover:text-[#BE1C2A] transition-colors cursor-pointer">{{ $city['label'] }}</a>
+                        <span>{{ $city['label'] }}</span>
                     @endforeach
                 </div>
                 @endforeach
