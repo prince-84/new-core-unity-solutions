@@ -22,7 +22,7 @@ class EditIndustryPage extends EditRecord
     {
         $slug = ltrim((string) ($this->record->slug ?? ''), '/');
 
-        return $slug !== '' ? url('/industries/' . $slug) : null;
+        return $slug !== '' ? url('/industry/' . $slug) : null;
     }
 
     protected function getFormActions(): array

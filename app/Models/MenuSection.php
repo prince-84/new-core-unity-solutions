@@ -75,11 +75,11 @@ class MenuSection extends Model
                 $options[$path] = "Page: {$p->title} ({$path})";
             }
             foreach (Service::query()->orderBy('title')->get(['title', 'slug']) as $s) {
-                $path = '/services/' . ltrim((string) $s->slug, '/');
+                $path = '/service/' . ltrim((string) $s->slug, '/');
                 $options[$path] = "Service: {$s->title} ({$path})";
             }
             foreach (IndustryPage::query()->orderBy('title')->get(['title', 'slug']) as $i) {
-                $path = '/industries/' . ltrim((string) $i->slug, '/');
+                $path = '/industry/' . ltrim((string) $i->slug, '/');
                 $options[$path] = "Industry: {$i->title} ({$path})";
             }
             foreach (CityPage::query()->orderBy('title')->get(['title', 'slug']) as $c) {
@@ -158,8 +158,8 @@ class MenuSection extends Model
     {
         $item = static fn (string $label, string $url = '#'): array => [
             'label' => $label,
-            'link_type' => 'custom',
-            'internal_url' => null,
+            'link_type' => $url === '#' ? 'custom' : 'internal',
+            'internal_url' => $url === '#' ? null : $url,
             'custom_url' => $url,
             'is_active' => true,
         ];
@@ -169,45 +169,45 @@ class MenuSection extends Model
                 'title' => 'Services',
                 'column' => 1,
                 'icon' => 'monitor',
-                'link_type' => 'custom',
-                'internal_url' => null,
-                'custom_url' => '#',
+                'link_type' => 'internal',
+                'internal_url' => '/services',
+                'custom_url' => '/services',
                 'is_active' => true,
                 'items' => [
-                    $item('Web Development Service in Dubai'),
-                    $item('UX Design Services'),
-                    $item('E-Commerce Development Services'),
-                    $item('Mobile App Development Company in UAE'),
-                    $item('Custom AI Development'),
-                    $item('Virtual Reality Development'),
-                    $item('AI Chatbot Development Services'),
-                    $item('Augmented Reality Development'),
-                    $item('Best Digital marketing agency in UAE'),
-                    $item('Best SEO agency in Dubai'),
-                    $item('Generative Engine Optimization Services'),
-                    $item('PPC Campaign Management'),
-                    $item('Social Media Marketing Agency Dubai'),
-                    $item('Influencer Marketing Consultant'),
-                    $item('Creative Design Agency in Dubai'),
-                    $item('AI Development Company'),
+                    $item('Web Development Service in Dubai', '/service/web-development-service-in-dubai'),
+                    $item('UX Design Services', '/service/ux-design-services-in-dubai'),
+                    $item('E-Commerce Development Services', '/service/ecommerce-development-company-in-dubai'),
+                    $item('Mobile App Development Company in UAE', '/service/mobile-app-development-company-in-uae'),
+                    $item('Custom AI Development', '/service/custom-ai-development-company-in-dubai'),
+                    $item('Virtual Reality Development', '/service/vr-solutions-in-dubai'),
+                    $item('AI Chatbot Development Services', '/service/ai-chatbot-development-services'),
+                    $item('Augmented Reality Development', '/service/augmented-reality-development-services'),
+                    $item('Best Digital marketing agency in UAE', '/service/best-digital-marketing-agency-in-uae'),
+                    $item('Best SEO agency in Dubai', '/service/best-seo-agency-in-dubai'),
+                    $item('Generative Engine Optimization Services', '/service/generative-engine-optimization-services'),
+                    $item('PPC Campaign Management', '/service/ppc-campaign-management'),
+                    $item('Social Media Marketing Agency Dubai', '/service/social-media-marketing-agency-dubai'),
+                    $item('Influencer Marketing Consultant', '/service/influencer-marketing-consultant'),
+                    $item('Creative Design Agency in Dubai', '/service/creative-design-agency-in-dubai'),
+                    $item('AI Development Company', '/service/ai-business-solutions'),
                 ],
             ],
             [
                 'title' => 'Industries',
                 'column' => 2,
                 'icon' => 'megaphone',
-                'link_type' => 'custom',
-                'internal_url' => null,
-                'custom_url' => '#',
+                'link_type' => 'internal',
+                'internal_url' => '/industries',
+                'custom_url' => '/industries',
                 'is_active' => true,
                 'items' => [
-                    $item('Real Estate Marketing Services'),
-                    $item('Government Software Development Company'),
-                    $item('Healthcare Digital Marketing Services'),
-                    $item('Education Marketing Agency in Dubai'),
-                    $item('Hospitality Digital Marketing'),
-                    $item('Digital Marketing for Law Firms'),
-                    $item('Fintech Software Development Company'),
+                    $item('Real Estate Marketing Services', '/industry/real-estate-marketing-services'),
+                    $item('Government Software Development Company', '/industry/government-software-development-company'),
+                    $item('Healthcare Digital Marketing Services', '/industry/healthcare-digital-marketing-services'),
+                    $item('Education Marketing Agency in Dubai', '/industry/education-marketing-agency-in-dubai'),
+                    $item('Hospitality Digital Marketing', '/industry/hospitality-digital-marketing'),
+                    $item('Digital Marketing for Law Firms', '/industry/digital-marketing-for-law-firms'),
+                    $item('Fintech Software Development Company', '/industry/fintech-software-development-company'),
                 ],
             ],
         ];

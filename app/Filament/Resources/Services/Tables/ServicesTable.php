@@ -31,7 +31,7 @@ class ServicesTable
                     ->searchable()
                     ->badge()
                     ->color('info')
-                    ->formatStateUsing(fn ($state) => '/services/' . ltrim($state, '/'))
+                    ->formatStateUsing(fn ($state) => '/service/' . ltrim($state, '/'))
                     ->label('Endpoint URL'),
                 TextColumn::make('category')
                     ->searchable()
@@ -53,7 +53,7 @@ class ServicesTable
                 Action::make('view')
                     ->label('View')
                     ->icon('heroicon-m-arrow-top-right-on-square')
-                    ->url(fn (Service $record): string => url('/services/' . ltrim((string) ($record->slug ?? ''), '/')))
+                    ->url(fn (Service $record): string => url('/service/' . ltrim((string) ($record->slug ?? ''), '/')))
                     ->openUrlInNewTab(),
                 EditAction::make(),
                 DeleteAction::make(),

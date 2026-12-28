@@ -99,7 +99,7 @@ class SitemapController extends Controller
             $items = Service::where('is_published', true)->orderBy('id')->get(['slug', 'updated_at']);
             foreach ($items as $item) {
                 $urls[] = [
-                    'loc' => url('/services/' . ltrim((string) $item->slug, '/')),
+                    'loc' => url('/service/' . ltrim((string) $item->slug, '/')),
                     'lastmod' => $this->formatDate($item->updated_at),
                     'changefreq' => 'weekly',
                     'priority' => '0.8',
@@ -117,7 +117,7 @@ class SitemapController extends Controller
             $items = IndustryPage::where('status', 'public')->orderBy('id')->get(['slug', 'updated_at']);
             foreach ($items as $item) {
                 $urls[] = [
-                    'loc' => url('/industries/' . ltrim((string) $item->slug, '/')),
+                    'loc' => url('/industry/' . ltrim((string) $item->slug, '/')),
                     'lastmod' => $this->formatDate($item->updated_at),
                     'changefreq' => 'weekly',
                     'priority' => '0.8',

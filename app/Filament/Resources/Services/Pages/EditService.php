@@ -24,7 +24,7 @@ class EditService extends EditRecord
     {
         $slug = ltrim((string) ($this->record->slug ?? ''), '/');
 
-        return $slug !== '' ? url('/services/' . $slug) : null;
+        return $slug !== '' ? url('/service/' . $slug) : null;
     }
 
     protected function mutateFormDataBeforeFill(array $data): array

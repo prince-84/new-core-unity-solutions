@@ -26,7 +26,7 @@ class IndustryPagesTable
                     ->searchable()
                     ->badge()
                     ->color('info')
-                    ->formatStateUsing(fn ($state) => '/industries/' . ltrim($state, '/'))
+                    ->formatStateUsing(fn ($state) => '/industry/' . ltrim($state, '/'))
                     ->label('URL'),
                 TextColumn::make('status')
                     ->badge()
@@ -44,7 +44,7 @@ class IndustryPagesTable
                     ->label('View')
                     ->icon('heroicon-m-arrow-right-circle')
                     ->color('success')
-                    ->url(fn (IndustryPage $record): string => url('/industries/' . $record->slug))
+                    ->url(fn (IndustryPage $record): string => url('/industry/' . $record->slug))
                     ->openUrlInNewTab(),
                 EditAction::make(),
                 DeleteAction::make(),

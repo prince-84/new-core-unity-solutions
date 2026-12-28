@@ -18,8 +18,9 @@ Route::post('/admin/summernote/upload', SummernoteUploadController::class)
     ->middleware('auth')
     ->name('summernote.upload');
 
-// Dynamic Service Details Route (e.g. /services/web-development, /services/branding-and-creative-design)
-Route::get('/services/{subservice}', [PageController::class, 'showService'])->name('service.show');
+// Dynamic Service Details Route (/service/{slug}) + 301 redirect from legacy /services/{slug}
+Route::get('/service/{subservice}', [PageController::class, 'showService'])->name('service.show');
+Route::get('/services/{subservice}', fn (string $subservice) => redirect('/service/' . $subservice, 301));
 
 // Dynamic Case Study Main & Details Routes
 Route::get('/case-study', function () {
@@ -43,8 +44,9 @@ Route::get('/case-studies', function () {
     abort(404);
 });
 
-// Dynamic Industry Details Route (e.g. /industries/real-estate, /industries/fintech)
-Route::get('/industries/{industry}', [PageController::class, 'showIndustry'])->name('industry.show');
+// Dynamic Industry Details Route (/industry/{slug}) + 301 redirect from legacy /industries/{slug}
+Route::get('/industry/{industry}', [PageController::class, 'showIndustry'])->name('industry.show');
+Route::get('/industries/{industry}', fn (string $industry) => redirect('/industry/' . $industry, 301));
 
 // Dynamic Blog Details Routes (/blogs/{slug} and backwards-compatible /blog/{slug})
 Route::get('/blogs/{slug}', [PageController::class, 'showBlog'])->name('blogs.show');
