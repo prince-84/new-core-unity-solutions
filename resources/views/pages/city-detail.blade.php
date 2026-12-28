@@ -114,14 +114,24 @@
                 <button type="button" id="hero-see-more" onclick="toggleHeroSeeMore()" class="underline text-white font-medium hover:text-[#BE1C2A] text-sm sm:text-base tracking-wide inline-block mb-6 transition-colors cursor-pointer select-none">
                     See More
                 </button>
+                @endif
 
-                <!-- Bold Gradient Divider Line Matching Figma -->
-                <div class="w-full max-w-xl h-[2px] bg-gradient-to-r from-white/95 via-white/35 to-transparent mb-5"></div>
+                <!-- Bold Gradient Divider Line (Hidden when See More is expanded) -->
+                <div id="hero-divider" class="w-full max-w-xl h-[2px] bg-gradient-to-r from-white/95 via-white/35 to-transparent mb-5"></div>
 
-                <div id="hero-long-content" class="is-clamped w-full text-sm sm:text-[15px] text-gray-200 font-normal leading-relaxed max-w-xl space-y-4">
+                @if($cityHasText($cityHero['long_content'] ?? null))
+                <div id="hero-long-content" class="hidden city-hero-rich w-full text-base sm:text-lg text-gray-200 font-normal leading-relaxed max-w-xl space-y-4 mb-6">
                     {!! $cityHero['long_content'] !!}
                 </div>
+                @endif
 
+                <!-- Static 2-line Stats (Shown below divider initially; moves after long_content when expanded) -->
+                <div id="hero-static-stats" class="w-full max-w-xl text-base sm:text-lg text-gray-200 font-normal leading-relaxed space-y-1">
+                    <p><strong class="text-white font-bold">20+</strong> years in business &nbsp; <strong class="text-white font-bold">95%</strong> client retention &nbsp; <strong class="text-white font-bold">7×</strong> Inc. 5000</p>
+                    <p>#1 in Google, Google Maps and ChatGPT search</p>
+                </div>
+
+                @if($cityHasText($cityHero['long_content'] ?? null))
                 <div id="hero-see-less" class="hidden pt-4">
                     <button type="button" onclick="toggleHeroSeeMore()" class="underline text-white font-medium hover:text-[#BE1C2A] text-sm inline-block transition-colors cursor-pointer select-none">
                         See Less
@@ -471,12 +481,16 @@
     // Content aur line dono halaton mein wahin rehte hain.
     function toggleHeroSeeMore() {
         const longContent = document.getElementById('hero-long-content');
+        const divider = document.getElementById('hero-divider');
         const seeMore = document.getElementById('hero-see-more');
         const seeLess = document.getElementById('hero-see-less');
         if (!longContent) {
             return;
         }
-        const expanded = longContent.classList.toggle('is-clamped') === false;
+        const expanded = longContent.classList.toggle('hidden') === false;
+        if (divider) {
+            divider.classList.toggle('hidden', expanded);
+        }
         if (seeMore) {
             seeMore.classList.toggle('hidden', expanded);
         }
