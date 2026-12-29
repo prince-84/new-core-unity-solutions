@@ -6,7 +6,7 @@
     @php
         $homeTitle = filled($page?->meta_title) ? $page->meta_title : 'Digital Marketing Company in Dubai: CoreUnity Solutions';
         $homeDescription = filled($page?->meta_description) ? $page->meta_description : 'CoreUnity Solutions is a digital marketing company in Dubai delivering SEO, PPC, branding & web development globally. Book a free audit.';
-        $homeCanonical = rtrim(url('/'), '/') . '/';
+        $homeCanonical = rtrim(url('/'), '/');
     @endphp
     <title>{{ $homeTitle }}</title>
     <meta name="description" content="{{ $homeDescription }}">

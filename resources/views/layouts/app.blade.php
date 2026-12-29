@@ -10,10 +10,7 @@
         $resolvedDescription = html_entity_decode(trim($__env->yieldContent('meta_description')), ENT_QUOTES | ENT_HTML5, 'UTF-8') ?: $defaultDescription;
         $resolvedOgTitle = html_entity_decode(trim($__env->yieldContent('og_title')), ENT_QUOTES | ENT_HTML5, 'UTF-8') ?: $resolvedTitle;
         $resolvedOgDescription = html_entity_decode(trim($__env->yieldContent('og_description')), ENT_QUOTES | ENT_HTML5, 'UTF-8') ?: $resolvedDescription;
-        $canonicalUrl = trim($__env->yieldContent('canonical')) ?: url()->current();
-        if (request()->path() === '/' && ! str_ends_with($canonicalUrl, '/')) {
-            $canonicalUrl .= '/';
-        }
+        $canonicalUrl = rtrim(trim($__env->yieldContent('canonical')) ?: url()->current(), '/');
     @endphp
     <title>{{ $resolvedTitle }}</title>
     <meta name="description" content="{{ $resolvedDescription }}">
