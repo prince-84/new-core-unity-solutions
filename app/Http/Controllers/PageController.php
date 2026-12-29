@@ -124,10 +124,6 @@ class PageController extends Controller
             return view('pages.case-study-detail', compact('caseStudy'));
         }
 
-        if (view()->exists("pages.case-studies.{$slug}")) {
-            return view("pages.case-studies.{$slug}");
-        }
-
         abort(404);
     }
 
@@ -153,20 +149,6 @@ class PageController extends Controller
     public function showIndustry($industry)
     {
         $slug = Str::slug(urldecode($industry));
-
-        $legacyIndustryMap = [
-            'real-estate' => 'real-estate-marketing-services',
-            'government' => 'government-software-development-company',
-            'healthcare' => 'healthcare-digital-marketing-services',
-            'education' => 'education-marketing-agency-in-dubai',
-            'hospitality' => 'hospitality-digital-marketing',
-            'legal-and-law' => 'digital-marketing-for-law-firms',
-            'fintech' => 'fintech-software-development-company',
-        ];
-
-        if (isset($legacyIndustryMap[$slug])) {
-            return redirect('/industry/' . $legacyIndustryMap[$slug], 301);
-        }
 
         if (\Illuminate\Support\Facades\Schema::hasTable('industry_pages')) {
             $industryPage = IndustryPage::where('slug', $slug)->first();
@@ -225,33 +207,6 @@ class PageController extends Controller
     public function showService($subservice)
     {
         $slug = Str::slug(urldecode($subservice));
-
-        if ($slug === 'all') {
-            return redirect('/services', 301);
-        }
-
-        $legacyServiceMap = [
-            'web-development' => 'web-development-service-in-dubai',
-            'ui-ux-design' => 'ux-design-services-in-dubai',
-            'ecommerce-web-development' => 'ecommerce-development-company-in-dubai',
-            'mobile-app-development' => 'mobile-app-development-company-in-uae',
-            'ai-development-company' => 'custom-ai-development-company-in-dubai',
-            'virtual-reality-development' => 'vr-solutions-in-dubai',
-            'chatbot-development' => 'ai-chatbot-development-services',
-            'augmented-reality-development' => 'augmented-reality-development-services',
-            'digital-marketing' => 'best-digital-marketing-agency-in-uae',
-            'search-engine-optimization' => 'best-seo-agency-in-dubai',
-            'generative-engine-optimization' => 'generative-engine-optimization-services',
-            'pay-per-click-advertising' => 'ppc-campaign-management',
-            'social-media-marketing' => 'social-media-marketing-agency-dubai',
-            'influencer-marketing' => 'influencer-marketing-consultant',
-            'branding-and-creative-design' => 'creative-design-agency-in-dubai',
-            'artificial-intelligence' => 'ai-business-solutions',
-        ];
-
-        if (isset($legacyServiceMap[$slug])) {
-            return redirect('/service/' . $legacyServiceMap[$slug], 301);
-        }
 
         $service = Service::where('slug', $slug)->first();
         if ($service) {
