@@ -28,7 +28,7 @@ class CityPagesTable
                     ->searchable()
                     ->badge()
                     ->color('info')
-                    ->formatStateUsing(fn ($state) => '/city/' . ltrim($state, '/'))
+                    ->formatStateUsing(fn ($state) => '/' . ltrim($state, '/'))
                     ->label('URL'),
                 TextColumn::make('status')
                     ->badge()
@@ -46,7 +46,7 @@ class CityPagesTable
                     ->label('View')
                     ->icon('heroicon-m-arrow-right-circle')
                     ->color('success')
-                    ->url(fn (CityPage $record): string => url('/city/' . $record->slug))
+                    ->url(fn (CityPage $record): string => url('/' . ltrim($record->slug, '/')))
                     ->openUrlInNewTab(),
                 EditAction::make(),
                 // Standard Filament delete: pehle confirm modal aata hai.

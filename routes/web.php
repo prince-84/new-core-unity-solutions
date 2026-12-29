@@ -76,10 +76,8 @@ Route::get('/robots.txt', function () {
         ->header('Content-Type', 'text/plain; charset=UTF-8');
 })->name('robots');
 
-// City Detail Pages (CMS > City): /city/{slug}, detail pages only.
-// Purana /city/karachi naam (city.karachi) bhi chalta rahega.
-Route::get('/city/karachi', [CityPageController::class, 'show'])->name('city.karachi');
-Route::get('/city/{slug}', [CityPageController::class, 'show'])->name('city.detail');
+// Old /city/* URLs return 404 (canonical city pages live at root /{slug})
+Route::get('/city/{slug}', fn () => abort(404));
 
 // CMS uploaded images living in storage (works without storage:link symlink)
 Route::get('/cms-media/{path}', function (string $path) {

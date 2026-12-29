@@ -83,7 +83,7 @@ class MenuSection extends Model
                 $options[$path] = "Industry: {$i->title} ({$path})";
             }
             foreach (CityPage::query()->orderBy('title')->get(['title', 'slug']) as $c) {
-                $path = '/city/' . ltrim((string) $c->slug, '/');
+                $path = '/' . ltrim((string) $c->slug, '/');
                 $options[$path] = "City: {$c->title} ({$path})";
             }
             foreach (Post::query()->orderBy('title')->get(['title', 'slug']) as $post) {

@@ -22,7 +22,7 @@ class EditCityPage extends EditRecord
     {
         $slug = ltrim((string) ($this->record->slug ?? ''), '/');
 
-        return $slug !== '' ? url('/city/' . $slug) : null;
+        return $slug !== '' ? url('/' . $slug) : null;
     }
 
     /**

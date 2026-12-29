@@ -171,7 +171,7 @@ class SitemapController extends Controller
             $items = CityPage::where('status', 'public')->orderBy('id')->get(['slug', 'updated_at']);
             foreach ($items as $item) {
                 $urls[] = [
-                    'loc' => url('/city/' . ltrim((string) $item->slug, '/')),
+                    'loc' => url('/' . ltrim((string) $item->slug, '/')),
                     'lastmod' => $this->formatDate($item->updated_at),
                     'changefreq' => 'weekly',
                     'priority' => '0.8',

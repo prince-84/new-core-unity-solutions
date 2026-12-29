@@ -18,6 +18,7 @@ use App\Models\ContactDetailsSection;
 use App\Models\OurClientsSection;
 use App\Models\TeamSection;
 use App\Models\Page;
+use App\Models\CityPage;
 use App\Models\IndustryPage;
 use App\Models\Service;
 use App\Models\CaseStudy;
@@ -122,6 +123,16 @@ class PageController extends Controller
         $caseStudy = CaseStudy::where('slug', $slug)->where('is_published', true)->first();
         if ($caseStudy) {
             return view('pages.case-study-detail', compact('caseStudy'));
+        }
+
+        // City Detail Pages at root slug (e.g. /nyc-digital-marketing-agency, /arlington-digital-marketing-agency)
+        if (\Illuminate\Support\Facades\Schema::hasTable('city_pages')) {
+            $cityPage = CityPage::where('slug', $slug)->first();
+            if ($cityPage) {
+                abort_unless($cityPage->status === 'public', 404);
+
+                return view('pages.city-detail', compact('cityPage'));
+            }
         }
 
         abort(404);
