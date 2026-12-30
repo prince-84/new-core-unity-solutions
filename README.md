@@ -1727,6 +1727,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Blog Main Page Mobile Article Slider ([blog.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog.blade.php)):**
   - Converted `#articlesListContainer` below `sm:` into a horizontal snap-scroll slider (`w-[88%] shrink-0`) with pagination dots (`#blogSliderDots`), 4-second auto-slide, and filter/search/Show More sync while keeping the desktop vertical list untouched.
 - **Global FAQPage JSON-LD Schema ([faq_schema.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/faq_schema.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
@@ -1745,6 +1749,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Global Long Content Table Mobile Responsiveness ([app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php), [editorial_seo_section.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/editorial_seo_section.blade.php)):**
   - Changed `.long-content table` from `table-layout: fixed` with mid-word breaking to `table-layout: auto` + `word-break: normal`, and enabled horizontal scroll (`display: block; overflow-x: auto; min-width: 110px` on `th`/`td`) on mobile (`<= 640px`) so table columns wrap cleanly without splitting words mid-letter.
 - **Blog Detail Mobile Sidebar Hidden ([blog/detail.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog/detail.blade.php)):**
@@ -1767,6 +1775,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Blog Main Page Mobile Article Slider ([blog.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog.blade.php)):**
   - Converted `#articlesListContainer` below `sm:` into a horizontal snap-scroll slider (`w-[88%] shrink-0`) with pagination dots (`#blogSliderDots`), 4-second auto-slide, and filter/search/Show More sync while keeping the desktop vertical list untouched.
 - **Global FAQPage JSON-LD Schema ([faq_schema.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/faq_schema.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
@@ -1785,6 +1797,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Open Graph Meta Double-Escaping Fix ([app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Decoded yielded `title` / `meta_description` / `og_title` / `og_description` once before rendering via `{{ ... }}` so `&` and `'` no longer double-escape into `&amp;amp;` or `&amp;#039;` on `/services` and all other pages.
 - **Footer City Directory Links Removed ([footer.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/footer.blade.php)):**
@@ -1813,6 +1829,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Blog Main Page Mobile Article Slider ([blog.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog.blade.php)):**
   - Converted `#articlesListContainer` below `sm:` into a horizontal snap-scroll slider (`w-[88%] shrink-0`) with pagination dots (`#blogSliderDots`), 4-second auto-slide, and filter/search/Show More sync while keeping the desktop vertical list untouched.
 - **Global FAQPage JSON-LD Schema ([faq_schema.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/faq_schema.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
@@ -1831,6 +1851,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Global Long Content Table Mobile Responsiveness ([app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php), [editorial_seo_section.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/editorial_seo_section.blade.php)):**
   - Changed `.long-content table` from `table-layout: fixed` with mid-word breaking to `table-layout: auto` + `word-break: normal`, and enabled horizontal scroll (`display: block; overflow-x: auto; min-width: 110px` on `th`/`td`) on mobile (`<= 640px`) so table columns wrap cleanly without splitting words mid-letter.
 - **Blog Detail Mobile Sidebar Hidden ([blog/detail.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog/detail.blade.php)):**
@@ -1853,6 +1877,10 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Blog Main Page Mobile Article Slider ([blog.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/blog.blade.php)):**
   - Converted `#articlesListContainer` below `sm:` into a horizontal snap-scroll slider (`w-[88%] shrink-0`) with pagination dots (`#blogSliderDots`), 4-second auto-slide, and filter/search/Show More sync while keeping the desktop vertical list untouched.
 - **Global FAQPage JSON-LD Schema ([faq_schema.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/partials/faq_schema.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
@@ -1871,5 +1899,9 @@ Fully implemented the Case Study page based on `public/Case Study.png` and align
   - Moved all existing and future City Detail pages to root-level `/{slug}` (e.g., `/nyc-digital-marketing-agency`) with `404` on `/city/{slug}`, and updated city sitemap, Filament links, and internal link options.
 - **Canonical Trailing Slash Removal ([home.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/home.blade.php), [app.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/layouts/app.blade.php)):**
   - Removed the trailing `/` from the homepage canonical / `og:url` (`https://coreunitysolutions.com` instead of `https://coreunitysolutions.com/`).
+- **`llms.txt` Added ([public/llms.txt](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/public/llms.txt)):**
+  - Added SEO-provided `llms.txt` at `/llms.txt` with company overview, contact/social links, and all main, service, industry, city, case study, and blog URLs.
+- **Custom Branded 404 Page ([errors/404.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/errors/404.blade.php)):**
+  - Added SEO-provided branded dark/red 404 page with `noindex, follow`, navigation links, and auto-updating copyright year.
 - **Service Detail Our Process Font Alignment ([detail.blade.php](file:///c:/Users/Administrator/Downloads/core-cms-city-final-2026-12-11/resources/views/pages/services/detail.blade.php)):**
   - Adjusted Section 9 (Our Process) typography to match the home page scale: `font-sans`, card heading `text-[18px] sm:text-[20px] font-semibold leading-snug`, body copy `text-[13.5px] sm:text-[14px] text-gray-600 leading-relaxed`, and step badge `text-base font-semibold`.
