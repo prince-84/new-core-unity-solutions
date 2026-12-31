@@ -15,15 +15,15 @@
                         <svg class="w-4 h-4 text-black shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                         </svg>
-                        <a href="tel:+971505559646" class="text-[15px] text-gray-800 tracking-wide hover:text-black transition-colors">+971 50 555 9646</a>
+                        <a href="tel:+17869924808" class="text-[15px] text-gray-800 tracking-wide hover:text-black transition-colors">+1 786 992 4808</a>
                     </div>
                 </div>
             </div>
             <div class="flex gap-3">
-                <a href="tel:+971505559646" class="flex-1 bg-black text-white py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors text-center">
+                <a href="tel:+17869924808" class="flex-1 bg-black text-white py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors text-center">
                     Call
                 </a>
-                <a href="https://wa.me/971505559646" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#d32f2f] text-white py-2 rounded-full text-sm font-medium hover:bg-red-700 transition-colors flex items-center justify-center gap-2">
+                <a href="https://wa.me/17869924808" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#d32f2f] text-white py-2 rounded-full text-sm font-medium hover:bg-red-700 transition-colors flex items-center justify-center gap-2">
                     <img src="{{ asset('whatsapp_logo.png') }}" alt="WhatsApp" width="16" height="16" class="w-4 h-4 object-contain" />
                     WhatsApp
                 </a>

@@ -238,13 +238,15 @@ class PageController extends Controller
     {
         if (!$request->has('name') && ($request->has('first_name') || $request->has('last_name'))) {
             $assembledName = trim(($request->input('first_name') ?? '') . ' ' . ($request->input('last_name') ?? ''));
-            $request->merge(['name' => $assembledName ?: 'Website Visitor']);
+            if ($assembledName !== '') {
+                $request->merge(['name' => $assembledName]);
+            }
         }
 
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'nullable|string|max:50',
+            'phone' => 'required|string|max:50',
             'message' => 'nullable|string',
             'question' => 'nullable|string',
             'project_brief' => 'nullable|string',

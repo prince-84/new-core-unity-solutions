@@ -1,7 +1,13 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Terms and Conditions | CoreUnity Solutions')
 @section('meta_description', 'Read the CoreUnity Solutions terms and conditions for using our website and our digital marketing, web development and branding services.')
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => 'Terms and Conditions | CoreUnity Solutions',
+    'crumbName' => 'Terms and Conditions',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-x-clip">
@@ -54,8 +60,8 @@
                 <div id="term-1" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Definitions and order of priority</h2>
                     <ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-gray-600 leading-[1.7] mb-3">
-                        <li>“CoreUnity Solutions” or “we” means the legal entity operating under the CoreUnity Solutions name and providing the services described in the applicable Proposal.</li>
-                        <li>“Client” means a person or business buying our services. “Proposal” means a written quotation, proposal, statement of work or service agreement accepted by the Client. “Deliverables” means the work we create under it.</li>
+                        <li>â€œCoreUnity Solutionsâ€ or â€œweâ€ means the legal entity operating under the CoreUnity Solutions name and providing the services described in the applicable Proposal.</li>
+                        <li>â€œClientâ€ means a person or business buying our services. â€œProposalâ€ means a written quotation, proposal, statement of work or service agreement accepted by the Client. â€œDeliverablesâ€ means the work we create under it.</li>
                     </ul>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         If a signed agreement or Proposal conflicts with these Terms, that document takes priority.
@@ -118,7 +124,7 @@
                 <div id="term-7" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Cancellation and refunds</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
-                        Either party may end a monthly retainer with 30 days’ written notice, subject to any minimum term in the Proposal. Project cancellations must also be in writing.
+                        Either party may end a monthly retainer with 30 daysâ€™ written notice, subject to any minimum term in the Proposal. Project cancellations must also be in writing.
                     </p>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
                         You pay for work completed and non-cancellable costs committed up to the end date. Any unused advance beyond those amounts will be refunded. Spent advertising budgets and third-party fees are refundable only if the supplier refunds them. Nothing here limits rights that the law does not allow us to exclude.
@@ -171,7 +177,7 @@
                 <div id="term-12" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">Confidentiality and data</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
-                        Each party will protect the other’s non-public business information and use it only for the engagement, unless disclosure is required by law. Our Privacy Policy explains how we handle personal information. Where our services involve processing personal data on a client's behalf, the parties will enter into an appropriate data processing agreement setting out their respective responsibilities, in accordance with applicable data protection laws.
+                        Each party will protect the otherâ€™s non-public business information and use it only for the engagement, unless disclosure is required by law. Our Privacy Policy explains how we handle personal information. Where our services involve processing personal data on a client's behalf, the parties will enter into an appropriate data processing agreement setting out their respective responsibilities, in accordance with applicable data protection laws.
                     </p>
                 </div>
 
@@ -216,7 +222,7 @@
                     </p>
                     <ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-gray-600 leading-[1.7]">
                         <li>Email: <a href="mailto:contact@coreunitysolutions.com" class="text-[#BE1C2A] font-medium hover:underline">contact@coreunitysolutions.com</a></li>
-                        <li>Phone: <a href="tel:+971505559646" class="text-[#BE1C2A] font-medium hover:underline">+971 50 555 9646</a></li>
+                        <li>Phone: <a href="tel:+17869924808" class="text-[#BE1C2A] font-medium hover:underline">+1 786 992 4808</a></li>
                         <li>Address: Churchill Tower, Business Bay, Dubai, UAE</li>
                     </ul>
                 </div>

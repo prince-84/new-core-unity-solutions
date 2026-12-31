@@ -77,7 +77,7 @@ class FooterSectionForm
                                             ->required(),
                                         TextInput::make('phone')
                                             ->label('Phone Number')
-                                            ->default('+971 50 555 9646')
+                                            ->default('+1 786 992 4808')
                                             ->required(),
                                         self::linkRepeater('top_links', 'Quick Links (Contact Us, About Us)', 'Add Link', FooterSection::defaultTopLinks()),
                                     ])->columns(2),
@@ -131,7 +131,7 @@ class FooterSectionForm
                                     ->schema([
                                         TextInput::make('copyright_text')
                                             ->label('Copyright Text')
-                                            ->default('© 2026 - CoreUnity Solutions')
+                                            ->default('Â© 2026 - CoreUnity Solutions')
                                             ->required()
                                             ->columnSpanFull(),
                                         self::linkRepeater('bottom_links', 'Bottom Legal Links', 'Add Link', FooterSection::defaultBottomLinks()),

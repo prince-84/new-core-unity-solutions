@@ -16,12 +16,21 @@
     <meta name="description" content="{{ $resolvedDescription }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
 
-    <!-- Open Graph Meta Tags -->
+    <!-- Open Graph & Twitter Meta Tags -->
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="CoreUnity Solutions">
     <meta property="og:title" content="{{ $resolvedOgTitle }}">
     <meta property="og:description" content="{{ $resolvedOgDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="@yield('og_image', url('/og-default.png'))">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="@yield('og_image_alt', 'CoreUnity Solutions, Digital Marketing Company in Dubai')">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $resolvedOgTitle }}">
+    <meta name="twitter:description" content="{{ $resolvedOgDescription }}">
+    <meta name="twitter:image" content="@yield('og_image', url('/og-default.png'))">
+    <meta name="twitter:image:alt" content="@yield('og_image_alt', 'CoreUnity Solutions, Digital Marketing Company in Dubai')">
     
     <!-- Global SEO Indexing Control -->
     @php

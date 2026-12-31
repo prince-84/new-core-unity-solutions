@@ -2,6 +2,12 @@
 
 @section('title', ($page->meta_title ?? 'Case Studies | CoreUnity Solutions Dubai'))
 @section('meta_description', ($page->meta_description ?? 'Stories of strategy, creativity, and measurable impact. Explore CoreUnity Solutions digital marketing case studies in Dubai and UAE.'))
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => ($page->meta_title ?? 'Case Studies | CoreUnity Solutions Dubai'),
+    'crumbName' => 'Case Studies',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-hidden">

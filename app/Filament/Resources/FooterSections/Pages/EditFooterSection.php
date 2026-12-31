@@ -30,15 +30,15 @@ class EditFooterSection extends EditRecord
     {
         $data['about_text'] = $data['about_text'] ?? FooterSection::defaultAboutText();
         $data['call_label'] = $data['call_label'] ?? 'CALL';
-        $data['phone'] = $data['phone'] ?? '+971 50 555 9646';
+        $data['phone'] = $data['phone'] ?? '+1 786 992 4808';
         $data['facebook_url'] = $data['facebook_url'] ?? 'https://www.facebook.com/coreunitysolutions';
         $data['instagram_url'] = $data['instagram_url'] ?? 'https://www.instagram.com/coreunitysolutions/';
         $data['youtube_url'] = $data['youtube_url'] ?? 'https://www.youtube.com/@coreunitysolutions';
         $data['linkedin_url'] = $data['linkedin_url'] ?? 'https://www.linkedin.com/company/coreunitysolutions';
         $data['tiktok_url'] = $data['tiktok_url'] ?? 'https://www.tiktok.com/@coreunitysolutions?lang=en';
         $data['heading'] = $data['heading'] ?? 'Growing Businesses Since 2005';
-        if (empty($data['copyright_text']) || $data['copyright_text'] === '© 2026. CoreUnity Solutions') {
-            $data['copyright_text'] = '© 2026 - CoreUnity Solutions';
+        if (empty($data['copyright_text']) || $data['copyright_text'] === 'Â© 2026. CoreUnity Solutions') {
+            $data['copyright_text'] = 'Â© 2026 - CoreUnity Solutions';
         }
         $data['top_links'] = !empty($data['top_links']) ? $data['top_links'] : $this->record->resolved_top_links;
         $data['city_col_1'] = !empty($data['city_col_1']) ? $data['city_col_1'] : $this->record->resolved_city_col_1;

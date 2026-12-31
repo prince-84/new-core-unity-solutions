@@ -16,6 +16,14 @@
     $cityWhy = $cityPage->section('why_choose');
     $cityLong = $cityPage->section('long_content');
     $cityFaqs = $cityPage->section('faqs');
+@endphp
+@include('partials.page_schema', [
+    'kind' => 'city',
+    'title' => $title,
+    'description' => $metaDescription,
+    'cityName' => $cityName,
+])
+@php
 
     // GLOBAL RULE: nayi city bilkul khaali hoti hai, is liye khaali
     // section UI par aata hi nahi (tooti hui khaali cards/bands nahi).
@@ -127,7 +135,7 @@
 
                 <!-- Static 2-line Stats (Shown below divider initially; moves after long_content when expanded) -->
                 <div id="hero-static-stats" class="w-full max-w-xl text-base sm:text-lg text-gray-200 font-normal leading-relaxed space-y-1">
-                    <p><strong class="text-white font-bold">20+</strong> years in business &nbsp; <strong class="text-white font-bold">95%</strong> client retention &nbsp; <strong class="text-white font-bold">7×</strong> Inc. 5000</p>
+                    <p><strong class="text-white font-bold">20+</strong> years in business &nbsp; <strong class="text-white font-bold">95%</strong> client retention &nbsp; <strong class="text-white font-bold">7Ã—</strong> Inc. 5000</p>
                     <p>#1 in Google, Google Maps and ChatGPT search</p>
                 </div>
 
@@ -180,7 +188,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs sm:text-[13px] font-semibold text-gray-700 mb-1">Phone</label>
-                                <input type="tel" name="phone" required placeholder="+971 50 555 9646" 
+                                <input type="tel" name="phone" required placeholder="+1 786 992 4808" 
                                        class="w-full px-3 py-2.5 rounded-md border border-gray-200 text-sm font-normal text-gray-700 focus:outline-none focus:border-[#BE1C2A] focus:ring-1 focus:ring-[#BE1C2A] bg-gray-50/50" />
                             </div>
                             <div>
@@ -210,7 +218,7 @@
                         </button>
 
                         <p class="text-xs text-gray-500 font-medium text-center pt-1 leading-tight">
-                            Prefer to talk? Call <a href="tel:8669084454" class="font-semibold text-gray-800 hover:text-[#BE1C2A]">866-9084454</a> and reach a real person.
+                            Prefer to talk? Call <a href="tel:+17869924808" class="font-semibold text-gray-800 hover:text-[#BE1C2A]">+1 786 992 4808</a> and reach a real person.
                         </p>
                     </form>
                 </div>
@@ -272,7 +280,7 @@
                     <svg class="w-4 h-4 text-[#BE1C2A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 </a>
                 <span class="text-sm sm:text-base text-white font-medium tracking-wide mt-3">
-                    {{ $cityHasText($cityCta['phone_text'] ?? null) ? $cityCta['phone_text'] : 'CALL +971 50 555 9646' }}
+                    {{ $cityHasText($cityCta['phone_text'] ?? null) ? $cityCta['phone_text'] : 'CALL +1 786 992 4808' }}
                 </span>
             </div>
         </div>
@@ -286,7 +294,7 @@
             @foreach($cityReviews['items'] ?? [] as $reviewItem)
             <div class="flex items-center {{ !empty($reviewItem['show_stars']) ? 'gap-1.5' : 'gap-2' }}">
                 @if(!empty($reviewItem['show_stars']))
-                <span class="text-[#BE1C2A] text-base">★★★★★</span>
+                <span class="text-[#BE1C2A] text-base">â˜…â˜…â˜…â˜…â˜…</span>
                 @endif
                 <span><strong class="font-semibold text-gray-900">{{ $reviewItem['value'] ?? '' }}</strong> {{ $reviewItem['label'] ?? '' }}</span>
             </div>
@@ -507,7 +515,7 @@
 
         if (isHidden) {
             answer.classList.remove('hidden');
-            indicator.textContent = '−';
+            indicator.textContent = 'âˆ’';
             indicator.classList.add('text-[#BE1C2A]');
         } else {
             answer.classList.add('hidden');

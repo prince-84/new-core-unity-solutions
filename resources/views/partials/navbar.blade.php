@@ -34,8 +34,8 @@
     $ctaText = ($menuSection?->cta_text ?? '') ?: 'Speak to an expert';
     $ctaLink = trim((string) ($menuSection?->cta_link ?? '#expert-modal'));
     $useExpertModal = ($ctaLink === '' || $ctaLink === '#expert-modal');
-    $whatsappUrl = ($menuSection?->whatsapp_url ?? '') ?: 'https://wa.me/971505559646';
-    $phoneUrl = ($menuSection?->phone_url ?? '') ?: 'tel:+971505559646';
+    $whatsappUrl = ($menuSection?->whatsapp_url ?? '') ?: 'https://wa.me/17869924808';
+    $phoneUrl = ($menuSection?->phone_url ?? '') ?: 'tel:+17869924808';
 @endphp
 
 @if($menuSection?->is_active ?? true)
@@ -94,12 +94,12 @@
                                             <li>
                                                 @if($subHref === '#')
                                                 <span class="text-gray-600 flex items-start gap-1.5">
-                                                    <span class="text-gray-400">•</span>
+                                                    <span class="text-gray-400">â€¢</span>
                                                     <span>{{ $sub['label'] }}</span>
                                                 </span>
                                                 @else
                                                 <a href="{{ $subHref }}" class="hover:text-[#BE1C2A] transition-colors flex items-start gap-1.5">
-                                                    <span class="text-gray-400">•</span>
+                                                    <span class="text-gray-400">â€¢</span>
                                                     <span>{{ $sub['label'] }}</span>
                                                 </a>
                                                 @endif

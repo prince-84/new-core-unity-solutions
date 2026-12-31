@@ -14,6 +14,14 @@
     $sProc = $sec('process');
     $sLong = $sec('long_content');
     $sFaqs = $sec('faqs');
+@endphp
+@include('partials.page_schema', [
+    'kind' => 'service',
+    'title' => ($service?->meta_title ?: ($sHero['title'] ?? $service?->title ?? 'Service')),
+    'description' => ($service?->meta_description ?: ($sHero['subtitle'] ?? '')),
+    'serviceName' => ($sHero['title'] ?? $service?->title ?? 'Service'),
+])
+@php
 
     $hasText = fn ($v): bool => is_string($v) && trim(str_replace(['&nbsp;', "\xC2\xA0"], ' ', strip_tags($v))) !== '';
     $anyText = function (array $s, array $keys) use ($hasText): bool {

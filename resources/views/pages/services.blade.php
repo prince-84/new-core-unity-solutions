@@ -30,6 +30,12 @@
 
 @section('title', filled($page?->meta_title) ? $page->meta_title : 'Digital Marketing & Tech Services: CoreUnity Solutions')
 @section('meta_description', filled($page?->meta_description) ? $page->meta_description : "Accelerate your growth with CoreUnity's digital services. We deliver web development, AI business solutions, SEO, GEO, and PPC strategies.")
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => filled($page?->meta_title) ? $page->meta_title : 'Digital Marketing & Tech Services: CoreUnity Solutions',
+    'crumbName' => 'Services',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans overflow-hidden">

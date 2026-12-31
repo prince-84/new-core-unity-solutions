@@ -3,6 +3,7 @@
 namespace App\Filament\Components;
 
 use App\Support\ImageUrl;
+use App\Support\WebpConverter;
 use Filament\Forms\Components\FileUpload;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -42,19 +43,7 @@ class ImageField
                 return ImageUrl::normalize($state) ?? $default;
             })
             ->saveUploadedFileUsing(static function (TemporaryUploadedFile $file) use ($directory): ?string {
-                $name = $file->getClientOriginalName();
-                $dir = public_path('cms-uploads/' . trim($directory, '/'));
-                if (!is_dir($dir)) {
-                    mkdir($dir, 0775, true);
-                }
-                $target = $dir . DIRECTORY_SEPARATOR . $name;
-                if (file_exists($target) && md5_file($target) !== md5_file($file->getRealPath())) {
-                    $name = pathinfo($name, PATHINFO_FILENAME) . '-' . time() . '.' . $file->getClientOriginalExtension();
-                    $target = $dir . DIRECTORY_SEPARATOR . $name;
-                }
-                copy($file->getRealPath(), $target);
-
-                return 'cms-uploads/' . trim($directory, '/') . '/' . $name;
+                return WebpConverter::storeToPublicCmsUploads($file, $directory);
             })
             ->getUploadedFileUsing(static function (FileUpload $component, mixed $file, mixed $storedFileNames = null) use ($default): ?array {
                 // $file may arrive as string, array or object depending on

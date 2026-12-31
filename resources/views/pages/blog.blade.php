@@ -2,6 +2,12 @@
 
 @section('title', ($page->meta_title ?? 'Marketing Insights & Blog | Growth Tips | CoreUnity Solutions'))
 @section('meta_description', ($page->meta_description ?? 'Practical guidance on SEO, AI search, reputation, social media, and web design from the digital strategists at CoreUnity Solutions.'))
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => ($page->meta_title ?? 'Marketing Insights & Blog | Growth Tips | CoreUnity Solutions'),
+    'crumbName' => 'Blog',
+])
 
 @section('content')
 <div class="bg-white text-gray-900 font-sans relative flex flex-col min-h-screen">

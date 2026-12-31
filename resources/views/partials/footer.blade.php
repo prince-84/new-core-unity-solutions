@@ -3,7 +3,7 @@
     $logoUrl = ($footer && $footer->logo && ! in_array($footer->logo, ['logo.png', 'logo2.png', 'formimage.png'], true)) ? $footer->logo_url : asset('logo1.png');
     $aboutText = $footer?->about_text ?? \App\Models\FooterSection::defaultAboutText();
     $callLabel = $footer?->call_label ?? 'CALL';
-    $phone = $footer?->phone ?? '+971 50 555 9646';
+    $phone = $footer?->phone ?? '+1 786 992 4808';
     $fbUrl = $footer?->facebook_url ?? 'https://www.facebook.com/coreunitysolutions';
     $instaUrl = $footer?->instagram_url ?? 'https://www.instagram.com/coreunitysolutions/';
     $youtubeUrl = $footer?->youtube_url ?? 'https://www.youtube.com/@coreunitysolutions';
@@ -16,8 +16,8 @@
         : \App\Models\FooterSection::defaultCityColumns();
     $currentYear = date('Y');
     $copyright = $footer?->copyright_text;
-    if (!$copyright || $copyright === '© 2026. CoreUnity Solutions') {
-        $copyright = '© ' . $currentYear . ' - CoreUnity Solutions';
+    if (!$copyright || $copyright === 'Â© 2026. CoreUnity Solutions') {
+        $copyright = 'Â© ' . $currentYear . ' - CoreUnity Solutions';
     } else {
         $copyright = str_replace('{year}', $currentYear, (string) $copyright);
         $copyright = preg_replace('/\b20\d{2}\b/', $currentYear, $copyright);

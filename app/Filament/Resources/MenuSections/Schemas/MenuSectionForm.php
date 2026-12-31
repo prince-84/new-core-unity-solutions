@@ -75,10 +75,10 @@ class MenuSectionForm
                                             ->placeholder('#expert-modal or /contact'),
                                         TextInput::make('whatsapp_url')
                                             ->label('WhatsApp Link')
-                                            ->placeholder('https://wa.me/971505559646'),
+                                            ->placeholder('https://wa.me/17869924808'),
                                         TextInput::make('phone_url')
                                             ->label('Phone Link')
-                                            ->placeholder('tel:+971505559646'),
+                                            ->placeholder('tel:+17869924808'),
                                     ])->columns(2),
                             ]),
 

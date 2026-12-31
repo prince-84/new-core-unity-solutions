@@ -2,6 +2,12 @@
 
 @section('title', ($page->meta_title ?? 'Digital Marketing Agency in Dubai | CoreUnity Solutions'))
 @section('meta_description', $page->meta_description ?? 'CoreUnity Solutions is a results-driven digital marketing agency in Dubai, combining creativity, data, and technology to help ambitious brands grow and lead online.')
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'AboutPage',
+    'title' => ($page->meta_title ?? 'Digital Marketing Agency in Dubai | CoreUnity Solutions'),
+    'crumbName' => 'About Us',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-hidden">

@@ -416,7 +416,7 @@ class BlocksBuilder
                                     ->placeholder('e.g. Managing Partner, Dubai'),
                                 Select::make('rating')
                                     ->label('Rating (Stars)')
-                                    ->options([5 => '5 Stars ★★★★★', 4 => '4 Stars ★★★★☆'])
+                                    ->options([5 => '5 Stars â˜…â˜…â˜…â˜…â˜…', 4 => '4 Stars â˜…â˜…â˜…â˜…â˜†'])
                                     ->default(5),
                                 Textarea::make('quote')
                                     ->label('Client Feedback Quote')
@@ -592,8 +592,8 @@ class BlocksBuilder
                             ->placeholder('WhatsApp Us'),
                         TextInput::make('secondary_button_url')
                             ->label('Secondary Button URL')
-                            ->default('https://wa.me/971505559646')
-                            ->placeholder('https://wa.me/971505559646'),
+                            ->default('https://wa.me/17869924808')
+                            ->placeholder('https://wa.me/17869924808'),
                         FileUpload::make('bg_image')
                             ->label('Background Texture / Overlay')
                             ->image()

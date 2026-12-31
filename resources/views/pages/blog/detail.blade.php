@@ -25,8 +25,23 @@
     ));
 @endphp
 
+@section('og_type', 'article')
 @section('title', filled($post?->meta_title) ? $post->meta_title : 'How to Get Your Local Business on Google Maps (Step-by-Step Guide) | CoreUnity Solutions')
 @section('meta_description', filled($post?->meta_description) ? $post->meta_description : 'Learn how to create a Google Business Profile, verify it, and optimize it for local search: A complete step-by-step guide to getting found on Google Maps.')
+@php
+    $blogPublishDate = ($post?->published_at ?? $post?->created_at)?->format('Y-m-d') ?? date('Y-m-d');
+    $blogModifiedDate = ($post?->updated_at ?? $post?->published_at ?? $post?->created_at)?->format('Y-m-d') ?? $blogPublishDate;
+    $blogHeroImg = \App\Support\ImageUrl::resolve($bHero['bg_image'] ?? $post?->featured_image ?? null, 'og-default.png');
+@endphp
+@include('partials.page_schema', [
+    'kind' => 'blog',
+    'title' => filled($post?->meta_title) ? $post->meta_title : ($bHero['title'] ?? $post?->title ?? 'Blog Post'),
+    'description' => filled($post?->meta_description) ? $post->meta_description : '',
+    'headline' => ($bHero['title'] ?? $post?->title ?? 'Blog Post'),
+    'image' => $blogHeroImg,
+    'datePublished' => $blogPublishDate,
+    'dateModified' => $blogModifiedDate,
+])
 
 @section('content')
 <div class="bg-white text-gray-900 font-sans relative flex flex-col min-h-screen">
@@ -75,12 +90,6 @@
 
             <!-- LEFT COLUMN: ARTICLE CONTENT (8 COLUMNS) -->
             <article class="lg:col-span-8 text-gray-700 font-sans">
-                @if(!empty($bContent['article_title']))
-                <h2 class="text-xl sm:text-2xl lg:text-[26px] font-semibold text-black tracking-tight leading-snug mb-6">
-                    {!! nl2br(e($bContent['article_title'])) !!}
-                </h2>
-                @endif
-
                 @if($hasText($bContent['body'] ?? null))
                 <div class="long-content blog-article-content">
                     {!! \App\Models\LongContentSection::cleanPastedHtml(\App\Models\IndustryPage::richHtml($bContent['body'])) !!}
@@ -106,17 +115,17 @@
                                     <svg class="w-3.5 h-3.5 text-black shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                                     </svg>
-                                    <a href="tel:+971505559646" class="hover:text-[#BE1C2A] font-semibold transition-colors">+971 50 555 9646</a>
+                                    <a href="tel:+17869924808" class="hover:text-[#BE1C2A] font-semibold transition-colors">+1 786 992 4808</a>
                                 </div>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 pt-1">
-                            <a href="tel:+971505559646"
+                            <a href="tel:+17869924808"
                                class="bg-black hover:bg-gray-800 text-white font-semibold text-xs py-2.5 px-4 rounded-full text-center transition-all shadow-sm">
                                 Call
                             </a>
-                            <a href="https://wa.me/971505559646"
+                            <a href="https://wa.me/17869924808"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="bg-[#BE1C2A] hover:bg-red-700 text-white font-semibold text-xs py-2.5 px-4 rounded-full text-center flex items-center justify-center gap-1.5 transition-all shadow-sm">
@@ -127,14 +136,72 @@
                     </div>
                 </div>
 
-                <!-- Airtel Case Study Poster Banner -->
-                <div class="w-full rounded-3xl overflow-hidden shadow-md border border-gray-100 bg-gray-50 group hover:shadow-lg transition-all duration-300">
-                    <a href="{{ url('/case-studies') }}" class="block">
-                        <img src="{{ asset('bd-2.png') }}"
-                             alt="My Airtel App Case Study"
-                             class="w-full h-auto object-cover block group-hover:scale-[1.02] transition-transform duration-500">
-                    </a>
+                @php
+                    $sidebarCities = \Illuminate\Support\Facades\Schema::hasTable('city_pages')
+                        ? \App\Models\CityPage::where('status', 'public')->latest('id')->take(10)->get(['title', 'slug'])
+                        : collect();
+                    $sidebarServices = \Illuminate\Support\Facades\Schema::hasTable('services')
+                        ? \App\Models\Service::where('is_published', true)->latest('id')->take(10)->get(['title', 'slug'])
+                        : collect();
+                    $sidebarIndustries = \Illuminate\Support\Facades\Schema::hasTable('industry_pages')
+                        ? \App\Models\IndustryPage::where('status', 'public')->latest('id')->take(10)->get(['title', 'slug'])
+                        : collect();
+                @endphp
+
+                @if($sidebarCities->isNotEmpty() || $sidebarServices->isNotEmpty() || $sidebarIndustries->isNotEmpty())
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    @if($sidebarCities->isNotEmpty())
+                    <div class="bg-[#fef2f2] border-b border-gray-200/80 px-5 py-3">
+                        <h4 class="text-[11px] font-bold tracking-[0.12em] uppercase text-[#BE1C2A]">
+                            Cities
+                        </h4>
+                    </div>
+                    <ul class="py-1.5">
+                        @foreach($sidebarCities as $sCity)
+                        <li>
+                            <a href="{{ url('/' . ltrim((string) $sCity->slug, '/')) }}" class="block px-5 py-2 text-[13px] font-normal text-gray-700 hover:text-[#BE1C2A] hover:bg-gray-50/70 transition-colors truncate">
+                                {{ $sCity->title }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                    @endif
+
+                    @if($sidebarServices->isNotEmpty())
+                    <div class="bg-[#fef2f2] border-y border-gray-200/80 px-5 py-3">
+                        <h4 class="text-[11px] font-bold tracking-[0.12em] uppercase text-[#BE1C2A]">
+                            Services
+                        </h4>
+                    </div>
+                    <ul class="py-1.5">
+                        @foreach($sidebarServices as $sSrv)
+                        <li>
+                            <a href="{{ url('/service/' . ltrim((string) $sSrv->slug, '/')) }}" class="block px-5 py-2 text-[13px] font-normal text-gray-700 hover:text-[#BE1C2A] hover:bg-gray-50/70 transition-colors truncate">
+                                {{ $sSrv->title }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                    @endif
+
+                    @if($sidebarIndustries->isNotEmpty())
+                    <div class="bg-[#fef2f2] border-y border-gray-200/80 px-5 py-3">
+                        <h4 class="text-[11px] font-bold tracking-[0.12em] uppercase text-[#BE1C2A]">
+                            Industries
+                        </h4>
+                    </div>
+                    <ul class="py-1.5">
+                        @foreach($sidebarIndustries as $sInd)
+                        <li>
+                            <a href="{{ url('/industry/' . ltrim((string) $sInd->slug, '/')) }}" class="block px-5 py-2 text-[13px] font-normal text-gray-700 hover:text-[#BE1C2A] hover:bg-gray-50/70 transition-colors truncate">
+                                {{ $sInd->title }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                    @endif
                 </div>
+                @endif
             </aside>
 
         </div>
@@ -247,7 +314,7 @@
 
         if (isHidden) {
             answer.classList.remove('hidden');
-            indicator.textContent = '−';
+            indicator.textContent = 'âˆ’';
             indicator.classList.add('text-[#BE1C2A]');
         } else {
             answer.classList.add('hidden');

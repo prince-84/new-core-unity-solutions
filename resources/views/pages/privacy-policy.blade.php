@@ -1,7 +1,13 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Privacy Policy | CoreUnity Solutions')
 @section('meta_description', 'Read the CoreUnity Solutions privacy policy to learn how our digital marketing agency collects, uses and protects your personal data and cookies')
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => 'Privacy Policy | CoreUnity Solutions',
+    'crumbName' => 'Privacy Policy',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-x-clip">
@@ -29,7 +35,7 @@
         </h1>
 
         <p class="text-gray-300 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed font-light mb-6">
-            Your Trust Is What Drives Us — Good marketing starts with understanding people, and that never means taking liberties with their information.
+            Your Trust Is What Drives Us â€” Good marketing starts with understanding people, and that never means taking liberties with their information.
         </p>
 
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300 font-light">
@@ -116,7 +122,7 @@
                 <div id="privacy-5" class="scroll-mt-28">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 tracking-tight">When we work on behalf of clients</h2>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal mb-3">
-                        When we manage a client’s campaigns, leads, website or app, we often handle information about that client’s customers. In most cases, the client decides why and how it is used, and we act on their instructions.
+                        When we manage a clientâ€™s campaigns, leads, website or app, we often handle information about that clientâ€™s customers. In most cases, the client decides why and how it is used, and we act on their instructions.
                     </p>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
                         If your request concerns such information, please contact that business. We will help them respond where appropriate. Clients are responsible for having a lawful basis, and any necessary consent, for the data they share with us.
@@ -183,7 +189,7 @@
                         <li>Transfer information to you or another provider in a usable format.</li>
                     </ul>
                     <p class="text-sm sm:text-[15px] text-gray-600 leading-[1.75] font-normal">
-                        Email us at <a href="mailto:contact@coreunitysolutions.com" class="text-[#BE1C2A] font-medium hover:underline">contact@coreunitysolutions.com</a> with the subject “Privacy Request”. We may need to verify your identity, and we aim to respond within 30 days.
+                        Email us at <a href="mailto:contact@coreunitysolutions.com" class="text-[#BE1C2A] font-medium hover:underline">contact@coreunitysolutions.com</a> with the subject â€œPrivacy Requestâ€. We may need to verify your identity, and we aim to respond within 30 days.
                     </p>
                 </div>
 
@@ -206,7 +212,7 @@
                     <ul class="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-gray-600 leading-[1.7]">
                         <li>CoreUnity Solutions, Churchill Tower, Business Bay, Dubai, UAE</li>
                         <li>Email: <a href="mailto:contact@coreunitysolutions.com" class="text-[#BE1C2A] font-medium hover:underline">contact@coreunitysolutions.com</a></li>
-                        <li>Phone and WhatsApp: <a href="tel:+971505559646" class="text-[#BE1C2A] font-medium hover:underline">+971 50 555 9646</a></li>
+                        <li>Phone and WhatsApp: <a href="tel:+17869924808" class="text-[#BE1C2A] font-medium hover:underline">+1 786 992 4808</a></li>
                     </ul>
                 </div>
 

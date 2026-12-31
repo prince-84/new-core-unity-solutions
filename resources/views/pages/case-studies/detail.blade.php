@@ -2,6 +2,16 @@
 
 @section('title', ($caseStudy?->meta_title ?: ($caseStudy?->title ?: 'Case Study Detail | CoreUnity Solutions Dubai')))
 @section('meta_description', ($caseStudy?->meta_description ?: 'Stories of strategy, creativity, and measurable impact. Explore CoreUnity Solutions digital marketing case studies.'))
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => ($caseStudy?->meta_title ?: ($caseStudy?->title ?: 'Case Study Detail | CoreUnity Solutions Dubai')),
+    'breadcrumbs' => [
+        ['name' => 'Home', 'item' => rtrim(url('/'), '/') . '/'],
+        ['name' => 'Case Studies', 'item' => rtrim(url('/case-study'), '/')],
+        ['name' => ($caseStudy?->title ?: 'Case Study'), 'item' => rtrim(url()->current(), '/')],
+    ],
+])
 
 @section('content')
 @php
@@ -61,17 +71,17 @@
                 <div class="w-2.5 h-2.5 bg-[#BE1C2A] rounded-full"></div>
                 <div class="absolute w-2.5 h-2.5 bg-[#BE1C2A] rounded-full animate-ping opacity-75"></div>
             </div>
-            <h1 class="text-sm md:text-base font-medium tracking-wide text-white">
+            <span class="text-sm md:text-base font-medium tracking-wide text-white">
                 {{ $heroBadge }}
-            </h1>
+            </span>
         </div>
         @endif
 
         @if($heroTitle !== '')
         <!-- Main Heading -->
-        <h2 class="text-2xl sm:text-3xl md:text-[38px] lg:text-[42px] font-semibold text-white tracking-tight leading-[1.2] max-w-4xl mx-auto mb-6">
+        <h1 class="text-2xl sm:text-3xl md:text-[38px] lg:text-[42px] font-semibold text-white tracking-tight leading-[1.2] max-w-4xl mx-auto mb-6">
             {!! nl2br(e($heroTitle)) !!}
-        </h2>
+        </h1>
         @endif
 
         @if($heroSubtitle !== '')

@@ -12,12 +12,22 @@
     <meta name="description" content="{{ $homeDescription }}">
     <link rel="canonical" href="{{ $homeCanonical }}">
 
-    <!-- Open Graph Meta Tags -->
+    <!-- Open Graph & Twitter Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CoreUnity Solutions">
     <meta property="og:title" content="{{ $homeTitle }}">
     <meta property="og:description" content="{{ $homeDescription }}">
     <meta property="og:url" content="{{ $homeCanonical }}">
+    <meta property="og:image" content="{{ url('/og-default.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CoreUnity Solutions, Digital Marketing Company in Dubai">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $homeTitle }}">
+    <meta name="twitter:description" content="{{ $homeDescription }}">
+    <meta name="twitter:image" content="{{ url('/og-default.png') }}">
+    <meta name="twitter:image:alt" content="CoreUnity Solutions, Digital Marketing Company in Dubai">
+    @include('partials.page_schema', ['kind' => 'home', 'inline' => true])
     @php
         $homeFaqItems = !empty($faqSection?->items) && is_array($faqSection->items)
             ? array_values($faqSection->items)

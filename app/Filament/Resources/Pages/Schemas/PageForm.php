@@ -927,7 +927,7 @@ class PageForm
                                             ->columnSpanFull(),
                                         TextInput::make('contact_details.phone')
                                             ->label('Phone Number')
-                                            ->default('+971 50 555 9646'),
+                                            ->default('+1 786 992 4808'),
                                         TextInput::make('contact_details.email')
                                             ->label('Email Address')
                                             ->email(),

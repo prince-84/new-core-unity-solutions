@@ -2,6 +2,16 @@
 
 @section('title', ($caseStudy->meta_title ?: ($caseStudy->display_title . ' | CoreUnity Case Study')))
 @section('meta_description', ($caseStudy->meta_description ?: ($caseStudy->excerpt ?: 'See how CoreUnity delivered high-impact digital solutions for ' . $caseStudy->client_name)))
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'WebPage',
+    'title' => ($caseStudy->meta_title ?: ($caseStudy->display_title . ' | CoreUnity Case Study')),
+    'breadcrumbs' => [
+        ['name' => 'Home', 'item' => rtrim(url('/'), '/') . '/'],
+        ['name' => 'Case Studies', 'item' => rtrim(url('/case-study'), '/')],
+        ['name' => ($caseStudy->display_title ?: $caseStudy->title), 'item' => rtrim(url()->current(), '/')],
+    ],
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-hidden">

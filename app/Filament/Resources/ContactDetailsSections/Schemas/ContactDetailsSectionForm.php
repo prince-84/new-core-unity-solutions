@@ -67,7 +67,7 @@ class ContactDetailsSectionForm
                                     ->schema([
                                         TextInput::make('phone')
                                             ->label('Direct Phone Number')
-                                            ->default('+971 50 555 9646')
+                                            ->default('+1 786 992 4808')
                                             ->required(),
                                         TextInput::make('email')
                                             ->label('Direct Email Address')

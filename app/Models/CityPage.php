@@ -167,12 +167,12 @@ class CityPage extends Model
                 // so the words stay visible inside the white editor.
                 'long_content' => '<p>CoreUnity Internet Marketing Agency is a full-service digital marketing agency in Karachi, that combines <strong>human expertise</strong> and <strong>AI SEO capabilities</strong> to help local businesses grow their leads and revenue. With <strong>pricing packages starting at $500</strong>, you get solutions that put you ahead of competitors in traditional and AI search results.</p>'
                     . '<p>Home to major attractions like AT&T Stadium, Globe Life Field, Six Flags Over Texas and The University of Texas at Arlington, the city attracts millions of visitors while supporting thriving healthcare, manufacturing, education, hospitality, retail and professional service industries.</p>'
-                    . '<p>Whether you’re a local startup or an established enterprise, getting found online isn’t optional anymore. It’s the difference between growing and getting left behind.</p>'
-                    . '<p>That’s where Thrive comes in. Our Karachi digital marketing agency boasts <strong>20+ years of experience</strong> helping thousands of businesses grow through web marketing.</p>'
+                    . '<p>Whether youâ€™re a local startup or an established enterprise, getting found online isnâ€™t optional anymore. Itâ€™s the difference between growing and getting left behind.</p>'
+                    . '<p>Thatâ€™s where Thrive comes in. Our Karachi digital marketing agency boasts <strong>20+ years of experience</strong> helping thousands of businesses grow through web marketing.</p>'
                     // Purani Metrics strip khatam (11 Dec 2026): wohi
                     // exact numbers ab Long Content ke andar simple
                     // text lines hain, yahin se edit hote hain.
-                    . '<p><strong>20+</strong> years in business<br><strong>95%</strong> client retention<br><strong>7×</strong> Inc. 5000<br><strong>#1</strong> in Google, Google Maps and ChatGPT search</p>',
+                    . '<p><strong>20+</strong> years in business<br><strong>95%</strong> client retention<br><strong>7Ã—</strong> Inc. 5000<br><strong>#1</strong> in Google, Google Maps and ChatGPT search</p>',
             ],
 
             'cta' => [
@@ -184,7 +184,7 @@ class CityPage extends Model
                 'description' => 'Get a free proposal for <strong>CoreUnity</strong> marketing services.',
                 'button_text' => 'GET ACTIONABLE INSIGHTS',
                 'button_link' => '#proposal-form',
-                'phone_text' => 'CALL +971 50 555 9646',
+                'phone_text' => 'CALL +1 786 992 4808',
                 'pattern_image' => 'bg-footer.png',
             ],
 

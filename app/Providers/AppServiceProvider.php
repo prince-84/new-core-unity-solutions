@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Support\WebpConverter;
+use Filament\Forms\Components\BaseFileUpload;
+use Filament\Forms\Components\FileUpload;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +26,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         CreateRecord::disableCreateAnother();
+
+        FileUpload::configureUsing(function (FileUpload $component): void {
+            $component->saveUploadedFileUsing(static function (TemporaryUploadedFile $file, BaseFileUpload $component): string {
+                return WebpConverter::storeToDisk(
+                    $file,
+                    $component->getDiskName(),
+                    (string) $component->getDirectory(),
+                    $component->getVisibility() ?: 'public',
+                );
+            });
+        });
 
         Gate::before(function ($user, $ability) {
             return $user->hasRole('Super Admin') ? true : null;

@@ -2,6 +2,12 @@
 
 @section('title', ($page->meta_title ?? 'Contact Us | CoreUnity Solutions, Business Bay Dubai'))
 @section('meta_description', ($page->meta_description ?? 'Contact CoreUnity Solutions, a Dubai digital marketing agency, for web development, SEO & branding services. Located in Business Bay, Dubai.'))
+@include('partials.page_schema', [
+    'kind' => 'inner',
+    'pageType' => 'ContactPage',
+    'title' => ($page->meta_title ?? 'Contact Us | CoreUnity Solutions, Business Bay Dubai'),
+    'crumbName' => 'Contact Us',
+])
 
 @section('content')
 <div class="bg-black text-white relative flex flex-col font-sans min-h-screen overflow-hidden">
@@ -63,8 +69,8 @@
                                 <img src="{{ asset('phone_logo.png') }}" alt="Phone" class="w-full h-full object-contain" />
                             </div>
                             <h4 class="font-bold text-[#1f1f1f] text-[15px] mb-1">Phone Number</h4>
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactDetails?->phone ?? '+971505559646') }}" class="text-gray-400 hover:text-black transition-colors text-[13px]">
-                                {{ $contactDetails?->phone ?? '+971 50 555 9646' }}
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactDetails?->phone ?? '+17869924808') }}" class="text-gray-400 hover:text-black transition-colors text-[13px]">
+                                {{ $contactDetails?->phone ?? '+1 786 992 4808' }}
                             </a>
                         </div>
                         
@@ -102,7 +108,7 @@
             <div class="bg-[#18181b] border border-white/10 rounded-[28px] p-6 sm:p-8 lg:p-9 shadow-2xl w-full">
                 
                 <div id="contactSuccessState" class="hidden bg-[#242427] border border-emerald-500/30 rounded-2xl p-8 text-center space-y-4">
-                    <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                    <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto text-2xl font-bold">âœ“</div>
                     <h3 class="text-2xl font-bold text-white">Proposal Request Received!</h3>
                     <p class="text-sm text-gray-300 leading-relaxed">
                         Thank you for reaching out to CoreUnity. Our team will review your business details and send your customized proposal within 24 hours.
@@ -119,7 +125,7 @@
                             type="text"
                             name="first_name"
                             required
-                            placeholder="First Name"
+                            placeholder="First Name*"
                             class="w-full bg-[#242427] border border-white/5 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-400 outline-none focus:border-white/25 transition-colors"
                         />
                         <input
@@ -157,9 +163,10 @@
                             class="w-full bg-[#242427] border border-white/5 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-400 outline-none focus:border-white/25 transition-colors"
                         />
                         <input
-                            type="text"
+                            type="tel"
                             name="phone"
-                            placeholder="UAE +1 · 236-236-2333"
+                            required
+                            placeholder="Phone Number*"
                             class="w-full bg-[#242427] border border-white/5 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-400 outline-none focus:border-white/25 transition-colors"
                         />
                     </div>
@@ -255,8 +262,8 @@
                     <!-- Row 9: Urgent Call Footnote -->
                     <p class="text-center text-[12px] text-gray-400 pt-1">
                         In a hurry? Give us a call now at 
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactDetails?->phone ?? '+971505559646') }}" class="text-white hover:text-red-400 font-semibold underline decoration-white/30 underline-offset-2 transition-colors">
-                            {{ $contactDetails?->phone ?? '+971 50 555 9646' }}
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactDetails?->phone ?? '+17869924808') }}" class="text-white hover:text-red-400 font-semibold underline decoration-white/30 underline-offset-2 transition-colors">
+                            {{ $contactDetails?->phone ?? '+1 786 992 4808' }}
                         </a>
                     </p>
                 </form>
@@ -280,7 +287,7 @@
         const successBox = document.getElementById('contactSuccessState');
         
         btn.disabled = true;
-        btn.innerHTML = '<span class="inline-block animate-spin mr-2">⟳</span> Sending...';
+        btn.innerHTML = '<span class="inline-block animate-spin mr-2">âŸ³</span> Sending...';
         err.classList.add('hidden');
 
         try {
