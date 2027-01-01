@@ -101,7 +101,7 @@
             <aside class="hidden lg:block lg:col-span-4 space-y-8 lg:sticky lg:top-28 self-start">
                 <div>
                     <h4 class="font-bold text-base text-black mb-3">
-                        Contact With Us Now !
+                        Contact Us Now !
                     </h4>
 
                     <div class="bg-[#f8f9fa] rounded-2xl p-6 border border-gray-200/80 shadow-sm flex flex-col gap-5">

@@ -340,7 +340,10 @@ class IndustryPage extends Model
         }
 
         $html = str_replace(["\r\n", "\r"], "\n", $html);
-        $html = preg_replace('#(</(?:p|div|h[1-6]|li|ul|ol|blockquote|tr|table|thead|tbody)>|<br\s*/?>)\s*\n+#i', '$1', $html);
+        // Never turn formatting newlines between HTML tags (e.g. <table>\n<thead>\n<tr>) into <br>
+        $html = preg_replace('#>\s*\n+\s*<#', '><', $html);
+        $html = preg_replace('#(<(?:p|div|h[1-6]|li|ul|ol|blockquote|tr|th|td|table|thead|tbody|tfoot)(?:\s[^>]*)?>|</(?:p|div|h[1-6]|li|ul|ol|blockquote|tr|th|td|table|thead|tbody|tfoot)>|<br\s*/?>)\s*\n+#i', '$1', $html);
+        $html = preg_replace('#\n+\s*(</(?:p|div|h[1-6]|li|ul|ol|blockquote|tr|th|td|table|thead|tbody|tfoot)>)#i', '$1', $html);
 
         return str_replace("\n", '<br>', $html);
     }

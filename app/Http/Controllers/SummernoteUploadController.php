@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\WebpConverter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -25,7 +26,18 @@ class SummernoteUploadController extends Controller
         File::ensureDirectoryExists(public_path($dir));
 
         $name = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'image';
-        $filename = $name . '-' . Str::random(8) . '.' . strtolower($file->getClientOriginalExtension());
+        $ext = strtolower((string) $file->getClientOriginalExtension());
+        $sourcePath = $file->getRealPath();
+
+        if ($sourcePath && WebpConverter::isConvertibleExtension($ext)) {
+            $webpFilename = $name . '-' . Str::random(8) . '.webp';
+            $webpDest = public_path($dir . '/' . $webpFilename);
+            if (WebpConverter::convertToWebp($sourcePath, $webpDest)) {
+                return response()->json(['url' => asset($dir . '/' . $webpFilename)]);
+            }
+        }
+
+        $filename = $name . '-' . Str::random(8) . '.' . $ext;
         $file->move(public_path($dir), $filename);
 
         return response()->json(['url' => asset($dir . '/' . $filename)]);

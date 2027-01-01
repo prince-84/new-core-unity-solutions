@@ -3,7 +3,7 @@
     
     <!-- Contact Card -->
     <div>
-        <h4 class="font-bold text-[17px] mb-3 text-gray-900">Contact With Us Now !</h4>
+        <h4 class="font-bold text-[17px] mb-3 text-gray-900">Contact Us Now !</h4>
         <div class="bg-[#f2f2f2] rounded-2xl p-6 shadow-sm border border-gray-100">
             <div class="flex items-center gap-4 mb-6">
                 <div class="w-14 h-14 bg-white rounded-full overflow-hidden shrink-0 relative p-0.5 shadow-sm border border-gray-200 flex items-center justify-center">
