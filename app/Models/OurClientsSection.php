@@ -69,7 +69,8 @@ class OurClientsSection extends Model
 
     public function getGlobeImageUrlAttribute(): string
     {
-        return $this->resolveImageUrl($this->globe_image, 'World.png');
+        $img = $this->globe_image === 'World.png' ? 'globe2.gif' : $this->globe_image;
+        return $this->resolveImageUrl($img, 'globe2.gif');
     }
 
     public function getResolvedClientLogosAttribute(): array

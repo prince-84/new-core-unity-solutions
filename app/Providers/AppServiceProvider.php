@@ -8,6 +8,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class AppServiceProvider extends ServiceProvider
@@ -87,6 +88,25 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ($sectionModels as $sectionModel) {
             Gate::policy($sectionModel, \App\Policies\PageSectionPolicy::class);
+        }
+
+        // Normalize CMS slugs to lowercase on save so uppercase URLs can never be stored
+        foreach ([
+            \App\Models\Page::class,
+            \App\Models\Service::class,
+            \App\Models\IndustryPage::class,
+            \App\Models\CityPage::class,
+            \App\Models\Post::class,
+            \App\Models\CaseStudy::class,
+        ] as $slugModel) {
+            $slugModel::saving(function ($model): void {
+                if (is_string($model->slug) && trim($model->slug) !== '') {
+                    $clean = Str::slug($model->slug);
+                    if ($clean !== '') {
+                        $model->slug = $clean;
+                    }
+                }
+            });
         }
     }
 }

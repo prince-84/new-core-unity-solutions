@@ -70,8 +70,8 @@
 
                 <!-- Globe Item -->
                 <div class="aspect-[3/2] flex flex-col items-center justify-center p-6 transition-colors hover:bg-white/5 cursor-pointer">
-                    <div class="relative w-12 h-12 rounded-full mb-3 flex items-center justify-center overflow-hidden">
-                        <img src="{{ $ourClients?->globe_image_url ?? asset('World.png') }}" alt="Globe" class="absolute inset-0 w-full h-full object-contain" />
+                    <div class="relative w-14 h-14 rounded-full mb-3 flex items-center justify-center overflow-hidden">
+                        <img src="{{ $ourClients?->globe_image_url ?? asset('globe2.gif') }}" alt="Globe" class="w-full h-full object-cover scale-105" />
                     </div>
                     <p class="text-[11px] text-center text-gray-400 leading-snug">
                         {!! nl2br(e($ourClients?->globe_text ?? "500+ Clients \nworldwide")) !!}

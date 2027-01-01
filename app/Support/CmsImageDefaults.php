@@ -44,7 +44,7 @@ class CmsImageDefaults
 
     public static function ourClients(): array
     {
-        return ['bg_image' => 'grid_bg.png', 'globe_image' => 'World.png'];
+        return ['bg_image' => 'grid_bg.png', 'globe_image' => 'globe2.gif'];
     }
 
     public static function clientReviews(): array

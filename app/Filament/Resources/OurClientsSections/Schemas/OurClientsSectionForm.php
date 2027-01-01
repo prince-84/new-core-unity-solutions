@@ -64,7 +64,7 @@ class OurClientsSectionForm
                     ->collapsible()
                     ->collapsed()
                     ->schema([
-                        \App\Filament\Components\ImageField::make('globe_image', 'Globe Image', 'clients', 'World.png'),
+                        \App\Filament\Components\ImageField::make('globe_image', 'Globe Image', 'clients', 'globe2.gif'),
                         Textarea::make('globe_text')
                             ->label('Globe Text')
                             ->default("500+ Clients\nworldwide")
